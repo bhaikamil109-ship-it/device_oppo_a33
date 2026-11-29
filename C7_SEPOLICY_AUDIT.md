@@ -7,7 +7,7 @@ Scope: source-level audit only. No Android 10 policy compile log or device AVC l
 
 **C7 remains BLOCKED, but the confirmed integration defect has been corrected at source level.** The LineageOS 17.1 default manifest checks out `LineageOS/android_device_qcom_sepolicy` at `device/qcom/sepolicy`; this device's BoardConfig was not including its `sepolicy.mk`. The integration is now added on the dedicated branch. The two duplicate local type declarations have also been replaced with a comment because Qualcomm common policy owns those types. A successful policy compile and runtime validation are still required.
 
-No allow rules were added or removed. No permissive mode or neverallow bypass was restored.
+No allow-rule permissions were broadened or removed in this pass; the existing DT2W allow rules were retained. No permissive mode or neverallow bypass was restored.
 
 ## Evidence
 
@@ -31,15 +31,17 @@ The device's `lineage.dependencies` lists the kernel and OPPO vendor repositorie
 - `sepolicy/hal_light_default.te`: `sysfs_leds`, `sysfs_graphics`.
 - `sepolicy/hal_power_default.te`: `proc_touchpanel`.
 
-The LineageOS 17.1 Qualcomm common policy source defines `qmuxd_socket`, `location_data_file`, and `sysfs_graphics` in `generic/vendor/common/file.te`, and provides the corresponding Qualcomm HAL/daemon policy. This indicates the device rules expect Qualcomm common policy to be part of the build.
+The LineageOS 17.1 Qualcomm common policy source defines `qmuxd_socket`, `location_data_file`, and `sysfs_graphics` in `generic/vendor/common/file.te`, and provides the corresponding Qualcomm HAL/daemon policy. The `sepolicy.mk` also adds the `generic/vendor/$(TARGET_BOARD_PLATFORM)` policy directory; this device sets `TARGET_BOARD_PLATFORM := msm8916`.
+
+### DT2W sysfs path
+
+`rootdir/etc/init.qcom.rc` contains `chown system system /sys/android_touch/doubletap2wake` and `chmod 0660 /sys/android_touch/doubletap2wake`. `sepolicy/file.te` declares `proc_touchpanel` as `fs_type, sysfs_type`. The original `file_contexts` labeled only the leaf node, while `hal_power_default.te` also grants directory search on that type. The source fix now labels `/sys/android_touch(/.*)?`, covering the parent directory and descendants. The comment in `hal_power_default.te` was corrected to identify the DT2W sysfs node rather than `/proc/touchpanel`.
+
+The inspected kernel touchscreen implementations create `/proc/touchpanel/...` entries, but the available source scan did not establish the implementation that creates `/sys/android_touch/doubletap2wake`. Therefore, device runtime existence and actual AVC behavior remain unverified; no claim of successful DT2W operation is made.
 
 ### Temporary policy directory
 
-`sepolicy_tmp` contains only:
-- `file.te`: `firmware_file` and `persist_file` declarations.
-- `file_contexts`: labels for `/firmware` and `/persist`.
-
-It does not define the Qualcomm symbols used by the device rules. Qualcomm common `file.te` also declares `firmware_file` and `persist_file`. If both directories are compiled into one policy, duplicate type declarations are a risk. The actual collision cannot be confirmed without the effective build input list.
+`sepolicy_tmp` contains `file.te` and `file_contexts`. Qualcomm common `file.te` owns the `firmware_file` and `persist_file` declarations. On this branch, the duplicate local type declarations have been removed while the `/firmware` and `/persist` file-context labels remain. This is a source-level correction; the policy compiler must confirm it.
 
 ### Upstream integration pattern
 
@@ -57,7 +59,7 @@ References:
 | Qualcomm common policy integration | **SOURCE FIX APPLIED** | LineageOS 17.1 manifest checks out the repo; `BoardConfig.mk` now includes `device/qcom/sepolicy/sepolicy.mk` before local dirs. Policy compile still pending. |
 | Qualcomm symbol resolution | **BLOCKER** | Device rules use Qualcomm types/domains supplied by common policy. Effective policy input list is unknown. |
 | `sepolicy_tmp` duplicate type risk | **SOURCE FIX APPLIED** | Duplicate local `firmware_file` and `persist_file` declarations removed; local file_contexts retained. Compiler confirmation pending. |
-| `proc_touchpanel` | **UNRESOLVED** | Its actual node, type declaration, and file_contexts label have not been verified. |
+| DT2W sysfs labeling | **SOURCE FIX APPLIED / NODE CHECK PENDING** | `rootdir/etc/init.qcom.rc` sets owner/mode on `/sys/android_touch/doubletap2wake`; `sepolicy/file.te` declares `proc_touchpanel` with `sysfs_type`; `file_contexts` now labels `/sys/android_touch(/.*)?` so the directory and node receive the same type. Kernel runtime node existence still needs device verification. |
 | Allow-rule correctness | **NOT VALIDATED** | No compiler output or AVC evidence supports changing permissions. |
 | Enforcing / neverallow compliance | **NOT VALIDATED** | No successful Android 10 policy build with neverallow checks is available. |
 
@@ -65,7 +67,7 @@ References:
 
 1. Confirm the exact ROM manifest used for the build matches LineageOS 17.1 default manifest and includes `snippets/lineage.xml`.
 2. Run the Android 10 SELinux policy build in enforcing mode with neverallow checks; inspect the effective `vendor_sepolicy.conf` input and compiler output.
-3. Trace `proc_touchpanel` to a real kernel node and actual path; add only a narrow type and file_contexts rule if evidence requires it.
+3. Verify `/sys/android_touch/doubletap2wake` exists on the target kernel/device and inspect its actual SELinux label and AVCs.
 4. Fix only errors emitted by the policy compiler, then test AVCs on the target device.
 
 ## Limitations
