@@ -1,3 +1,3 @@
 # firmware_file and persist_file are provided by
-# device/qcom/sepolicy/generic/vendor/common/file.te.
+# device/qcom/sepolicy-legacy/common/file.te.
 # Keep device-specific file_contexts in this directory for /firmware and /persist.
