@@ -5,7 +5,7 @@ Scope: source-level audit only. No Android 10 policy compile log or device AVC l
 
 ## Result
 
-**C7 remains BLOCKED.** The local device policy references Qualcomm policy symbols, but the device repository's BoardConfig does not include the Qualcomm LineageOS policy makefile. The effective build include graph must be confirmed before policy rules can safely be changed.
+**C7 remains BLOCKED, but the confirmed integration defect has been corrected at source level.** The LineageOS 17.1 default manifest checks out `LineageOS/android_device_qcom_sepolicy` at `device/qcom/sepolicy`; this device's BoardConfig was not including its `sepolicy.mk`. The integration is now added on the dedicated branch. The two duplicate local type declarations have also been replaced with a comment because Qualcomm common policy owns those types. A successful policy compile and runtime validation are still required.
 
 No allow rules were added or removed. No permissive mode or neverallow bypass was restored.
 
@@ -21,9 +21,9 @@ BOARD_SEPOLICY_DIRS += \
     $(PLATFORM_PATH)/sepolicy_tmp
 ```
 
-It does not include `device/qcom/sepolicy/sepolicy.mk`.
+It did not include `device/qcom/sepolicy/sepolicy.mk`. This was corrected on `phase2/c7-sepolicy-integration` by including the Qualcomm `sepolicy.mk` before local device policy directories.
 
-The device's `lineage.dependencies` lists the kernel and OPPO vendor repositories, but not a Qualcomm sepolicy repository. The OPPO vendor repository's generated `A33/BoardConfigVendor.mk` contains no policy integration. Its `A33/Android.mk` gates proprietary modules on `TARGET_DEVICE=A33f`; it does not supply Qualcomm policy.
+The device's `lineage.dependencies` lists the kernel and OPPO vendor repositories, but not a Qualcomm sepolicy repository. However, the LineageOS 17.1 default manifest's `snippets/lineage.xml` explicitly checks out `LineageOS/android_device_qcom_sepolicy` at `device/qcom/sepolicy`. The OPPO vendor repository's generated `A33/BoardConfigVendor.mk` contains no policy integration.
 
 ### Local rules reference Qualcomm symbols
 
@@ -54,20 +54,19 @@ References:
 
 | Finding | Status | Evidence / reason |
 |---|---|---|
-| Qualcomm common policy integration | **BLOCKER** | No include in this BoardConfig; no dependency declared by this device repo. A global manifest include remains possible and must be checked. |
+| Qualcomm common policy integration | **SOURCE FIX APPLIED** | LineageOS 17.1 manifest checks out the repo; `BoardConfig.mk` now includes `device/qcom/sepolicy/sepolicy.mk` before local dirs. Policy compile still pending. |
 | Qualcomm symbol resolution | **BLOCKER** | Device rules use Qualcomm types/domains supplied by common policy. Effective policy input list is unknown. |
-| `sepolicy_tmp` duplicate type risk | **UNRESOLVED** | `firmware_file` and `persist_file` overlap Qualcomm common declarations if both sources are compiled. |
+| `sepolicy_tmp` duplicate type risk | **SOURCE FIX APPLIED** | Duplicate local `firmware_file` and `persist_file` declarations removed; local file_contexts retained. Compiler confirmation pending. |
 | `proc_touchpanel` | **UNRESOLVED** | Its actual node, type declaration, and file_contexts label have not been verified. |
 | Allow-rule correctness | **NOT VALIDATED** | No compiler output or AVC evidence supports changing permissions. |
 | Enforcing / neverallow compliance | **NOT VALIDATED** | No successful Android 10 policy build with neverallow checks is available. |
 
 ## Safe next steps
 
-1. Inspect the ROM manifest and full build include graph. Confirm whether `device/qcom/sepolicy` is checked out and whether any common BoardConfig includes its `sepolicy.mk`.
-2. If absent, add the correct LineageOS 17.1 Qualcomm policy project and include its `sepolicy.mk` before local policy directories. A checkout alone does not activate policy.
-3. Reconcile `sepolicy_tmp/file.te` only after confirming which source owns firmware/persist declarations and labels. Do not delete it speculatively.
-4. Trace `proc_touchpanel` to a real kernel node; add only a narrow type and file_contexts rule if evidence requires it.
-5. Run the Android 10 SELinux policy build in enforcing mode with neverallow checks. Fix only the errors actually emitted.
+1. Confirm the exact ROM manifest used for the build matches LineageOS 17.1 default manifest and includes `snippets/lineage.xml`.
+2. Run the Android 10 SELinux policy build in enforcing mode with neverallow checks; inspect the effective `vendor_sepolicy.conf` input and compiler output.
+3. Trace `proc_touchpanel` to a real kernel node and actual path; add only a narrow type and file_contexts rule if evidence requires it.
+4. Fix only errors emitted by the policy compiler, then test AVCs on the target device.
 
 ## Limitations
 
