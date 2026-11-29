@@ -1,4 +1,4 @@
-# C7 SELinux Audit — phase2/g0-verified-fixes
+# C7 SELinux Audit — phase2/c7-sepolicy-integration
 
 Date: 2026-11-29
 Scope: source-level audit only. No Android 10 policy compile log or device AVC log was available.
@@ -23,7 +23,7 @@ BOARD_SEPOLICY_DIRS += \
 
 It did not include `device/qcom/sepolicy/sepolicy.mk`. This was corrected on `phase2/c7-sepolicy-integration` by including the Qualcomm `sepolicy.mk` before local device policy directories.
 
-The device's `lineage.dependencies` lists the kernel and OPPO vendor repositories, but not a Qualcomm sepolicy repository. However, the LineageOS 17.1 default manifest's `snippets/lineage.xml` explicitly checks out `LineageOS/android_device_qcom_sepolicy` at `device/qcom/sepolicy`. The OPPO vendor repository's generated `A33/BoardConfigVendor.mk` contains no policy integration.
+The device's `lineage.dependencies` lists the kernel and OPPO vendor repositories, but not a Qualcomm sepolicy repository. The LineageOS 17.1 manifest's `snippets/lineage.xml` checks out `LineageOS/android_device_qcom_sepolicy` twice: the generic branch at `device/qcom/sepolicy`, and `lineage-17.1-legacy` at `device/qcom/sepolicy-legacy`. The latter is the correct policy source for MSM8916. The OPPO vendor repository's generated `A33/BoardConfigVendor.mk` contains no policy integration.
 
 ### Local rules reference Qualcomm symbols
 
