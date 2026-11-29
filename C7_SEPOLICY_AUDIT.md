@@ -31,7 +31,7 @@ The device's `lineage.dependencies` lists the kernel and OPPO vendor repositorie
 - `sepolicy/hal_light_default.te`: `sysfs_leds`, `sysfs_graphics`.
 - `sepolicy/hal_power_default.te`: `proc_touchpanel`.
 
-The LineageOS 17.1 Qualcomm common policy source defines `qmuxd_socket`, `location_data_file`, and `sysfs_graphics` in `generic/vendor/common/file.te`, and provides the corresponding Qualcomm HAL/daemon policy. The `sepolicy.mk` also adds the `generic/vendor/$(TARGET_BOARD_PLATFORM)` policy directory; this device sets `TARGET_BOARD_PLATFORM := msm8916`.
+The LineageOS 17.1 legacy Qualcomm common policy source was checked directly: `common/file.te` defines `qmuxd_socket`, `location_data_file`, `sysfs_graphics`, `firmware_file`, and `persist_file`; `common/qmuxd.te` defines the `qmuxd` domain. The Android 10 platform public policy defines `sysfs_leds`. The legacy makefile adds the `msm8916` platform directory, which exists in that branch. These source checks resolve the named symbols used by the inspected GNSS/light rules, but do not replace a complete policy compile.
 
 ### DT2W sysfs path
 
@@ -57,7 +57,7 @@ References:
 | Finding | Status | Evidence / reason |
 |---|---|---|
 | Qualcomm legacy policy integration | **SOURCE FIX APPLIED** | Manifest checks out `device/qcom/sepolicy-legacy`; `BoardConfig.mk` includes its makefile for MSM8916. The legacy debug neverallow bypass is explicitly overridden to `false`. Policy compile pending. |
-| Qualcomm symbol resolution | **BLOCKER** | Device rules use Qualcomm types/domains supplied by common policy. Effective policy input list is unknown. |
+| Named Qualcomm/platform symbols | **SOURCE AUDIT PASSED FOR INSPECTED RULES** | `qmuxd`, `qmuxd_socket`, `location_data_file`, `sysfs_graphics`, `sysfs_leds`, `firmware_file`, and `persist_file` declarations were located in the expected legacy Qualcomm or Android platform policy sources. Full compile remains pending. |
 | `sepolicy_tmp` duplicate type risk | **SOURCE FIX APPLIED** | Duplicate local `firmware_file` and `persist_file` declarations removed; local file_contexts retained. Compiler confirmation pending. |
 | DT2W sysfs labeling | **SOURCE FIX APPLIED / NODE CHECK PENDING** | `rootdir/etc/init.qcom.rc` sets owner/mode on `/sys/android_touch/doubletap2wake`; `sepolicy/file.te` declares `proc_touchpanel` with `sysfs_type`; `file_contexts` now labels `/sys/android_touch(/.*)?` so the directory and node receive the same type. Kernel runtime node existence still needs device verification. |
 | Allow-rule correctness | **NOT VALIDATED** | No compiler output or AVC evidence supports changing permissions. |
