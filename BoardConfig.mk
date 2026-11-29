@@ -167,8 +167,13 @@ TARGET_LD_SHIM_LIBS := \
     /system/vendor/lib/hw/camera.vendor.msm8916.so|libshim_camera.so
 
 # SEPolicy
-# LineageOS 17.1 manifest checks out this repository at device/qcom/sepolicy.
-include device/qcom/sepolicy/sepolicy.mk
+# LineageOS 17.1 manifest checks out the legacy Qualcomm policy at
+# device/qcom/sepolicy-legacy for older platforms such as MSM8916.
+include device/qcom/sepolicy-legacy/sepolicy.mk
+
+# The legacy makefile enables this bypass for userdebug/eng builds.
+# Keep neverallow enforcement enabled, as required by this device tree.
+SELINUX_IGNORE_NEVERALLOWS := false
 
 # Device-specific policy is added after the Qualcomm common policy.
 BOARD_SEPOLICY_DIRS += \
