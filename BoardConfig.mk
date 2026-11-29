@@ -166,7 +166,11 @@ TARGET_LD_SHIM_LIBS := \
     /system/vendor/lib/libmmcamera2_stats_algorithm.so|libcamera_shim.so \
     /system/vendor/lib/hw/camera.vendor.msm8916.so|libshim_camera.so
 
-# SEpolicy
+# SEPolicy
+# LineageOS 17.1 manifest checks out this repository at device/qcom/sepolicy.
+include device/qcom/sepolicy/sepolicy.mk
+
+# Device-specific policy is added after the Qualcomm common policy.
 BOARD_SEPOLICY_DIRS += \
     $(PLATFORM_PATH)/sepolicy \
     $(PLATFORM_PATH)/sepolicy_tmp
