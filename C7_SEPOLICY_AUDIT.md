@@ -5,7 +5,7 @@ Scope: source-level audit only. No Android 10 policy compile log or device AVC l
 
 ## Result
 
-**C7 remains BLOCKED, but the confirmed integration defect has been corrected at source level.** The LineageOS 17.1 default manifest checks out `LineageOS/android_device_qcom_sepolicy` at `device/qcom/sepolicy`; this device's BoardConfig was not including its `sepolicy.mk`. The integration is now added on the dedicated branch. The two duplicate local type declarations have also been replaced with a comment because Qualcomm common policy owns those types. A successful policy compile and runtime validation are still required.
+**C7 remains BLOCKED, but the confirmed integration defects have been corrected at source level.** The LineageOS 17.1 manifest provides a dedicated `device/qcom/sepolicy-legacy` checkout for legacy Qualcomm platforms. Because this target is MSM8916, `BoardConfig.mk` now includes the legacy makefile rather than the newer generic Qualcomm makefile. The legacy makefile enables `SELINUX_IGNORE_NEVERALLOWS` for userdebug/eng builds, so this device explicitly sets it to `false` after the include. Duplicate local firmware/persist type declarations have also been removed. A successful policy compile and runtime validation are still required.
 
 No allow-rule permissions were broadened or removed in this pass; the existing DT2W allow rules were retained. No permissive mode or neverallow bypass was restored.
 
@@ -45,18 +45,18 @@ The inspected kernel touchscreen implementations create `/proc/touchpanel/...` e
 
 ### Upstream integration pattern
 
-LineageOS 17.1's Qualcomm `sepolicy.mk` adds generic Qualcomm public/private and vendor-common policy directories, plus platform-specific policy directories. Comparable Qualcomm Lineage device trees include this makefile from BoardConfig before adding local device policy.
+The legacy LineageOS 17.1 Qualcomm `sepolicy.mk` adds `common`, `ssg`, `msm8916`, `legacy-common`, and platform public/private policy directories. Its debug-build stanza sets `SELINUX_IGNORE_NEVERALLOWS := true`; this device overrides that value to `false` immediately after including the makefile, preserving the C4 neverallow-enforcement requirement.
 
 References:
-- https://github.com/LineageOS/android_device_qcom_sepolicy/blob/lineage-17.1/sepolicy.mk
-- https://github.com/LineageOS/android_device_qcom_sepolicy/tree/lineage-17.1/generic/vendor/common
+- https://github.com/LineageOS/android_device_qcom_sepolicy/blob/lineage-17.1-legacy/sepolicy.mk
+- https://github.com/LineageOS/android_device_qcom_sepolicy/tree/lineage-17.1-legacy/common
 - https://github.com/LineageOS/android_system_sepolicy/tree/lineage-17.1/public
 
 ## Findings
 
 | Finding | Status | Evidence / reason |
 |---|---|---|
-| Qualcomm common policy integration | **SOURCE FIX APPLIED** | LineageOS 17.1 manifest checks out the repo; `BoardConfig.mk` now includes `device/qcom/sepolicy/sepolicy.mk` before local dirs. Policy compile still pending. |
+| Qualcomm legacy policy integration | **SOURCE FIX APPLIED** | Manifest checks out `device/qcom/sepolicy-legacy`; `BoardConfig.mk` includes its makefile for MSM8916. The legacy debug neverallow bypass is explicitly overridden to `false`. Policy compile pending. |
 | Qualcomm symbol resolution | **BLOCKER** | Device rules use Qualcomm types/domains supplied by common policy. Effective policy input list is unknown. |
 | `sepolicy_tmp` duplicate type risk | **SOURCE FIX APPLIED** | Duplicate local `firmware_file` and `persist_file` declarations removed; local file_contexts retained. Compiler confirmation pending. |
 | DT2W sysfs labeling | **SOURCE FIX APPLIED / NODE CHECK PENDING** | `rootdir/etc/init.qcom.rc` sets owner/mode on `/sys/android_touch/doubletap2wake`; `sepolicy/file.te` declares `proc_touchpanel` with `sysfs_type`; `file_contexts` now labels `/sys/android_touch(/.*)?` so the directory and node receive the same type. Kernel runtime node existence still needs device verification. |
