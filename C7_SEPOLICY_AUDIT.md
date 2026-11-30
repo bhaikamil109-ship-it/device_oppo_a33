@@ -1,75 +1,85 @@
-# C7 SELinux Audit — phase2/c7-sepolicy-integration
+# C7 SELinux Remediation — MSM8916 / LineageOS 17.1
 
-Date: 2026-11-29
-Scope: source-level audit only. No Android 10 policy compile log or device AVC log was available.
+Updated: 2026-11-30
+Branch: `phase2/c7-sepolicy-integration`
+Scope: repository/source verification. No Android build host or target handset was available for policy compilation or runtime AVC testing.
 
-## Result
+## Status
 
-**C7 remains BLOCKED, but the confirmed integration defects have been corrected at source level.** The LineageOS 17.1 manifest provides a dedicated `device/qcom/sepolicy-legacy` checkout for legacy Qualcomm platforms. Because this target is MSM8916, `BoardConfig.mk` now includes the legacy makefile rather than the newer generic Qualcomm makefile. The legacy makefile enables `SELINUX_IGNORE_NEVERALLOWS` for userdebug/eng builds, so this device explicitly sets it to `false` after the include. Duplicate local firmware/persist type declarations have also been removed. A successful policy compile and runtime validation are still required.
+**Source integration and stale-rule cleanup applied. C7 is not build-verified and must not be marked 100% complete yet.**
 
-No allow-rule permissions were broadened or removed in this pass; the existing DT2W allow rules were retained. No permissive mode or neverallow bypass was restored.
+## 1. Correct Qualcomm policy integration
 
-## Evidence
+The target BoardConfig sets `TARGET_BOARD_PLATFORM := msm8916`. The LineageOS 17.1 manifest snippet checks out the legacy Qualcomm policy project at `device/qcom/sepolicy-legacy`, branch `lineage-17.1-legacy`.
 
-### Device policy wiring
-
-`BoardConfig.mk` currently adds only:
+`BoardConfig.mk` now includes:
 
 ```make
+include device/qcom/sepolicy-legacy/sepolicy.mk
+SELINUX_IGNORE_NEVERALLOWS := false
 BOARD_SEPOLICY_DIRS += \
     $(PLATFORM_PATH)/sepolicy \
     $(PLATFORM_PATH)/sepolicy_tmp
 ```
 
-It did not include `device/qcom/sepolicy/sepolicy.mk`. This was corrected on `phase2/c7-sepolicy-integration` by including the Qualcomm `sepolicy.mk` before local device policy directories.
+This is the legacy makefile, not the newer generic Qualcomm makefile. The upstream legacy makefile adds `common`, `ssg`, `$(TARGET_BOARD_PLATFORM)`, `legacy-common`, and platform public/private policy. It enables `SELINUX_IGNORE_NEVERALLOWS := true` for userdebug/eng, so this device explicitly overrides that setting to `false` immediately after the include.
 
-The device's `lineage.dependencies` lists the kernel and OPPO vendor repositories, but not a Qualcomm sepolicy repository. The LineageOS 17.1 manifest's `snippets/lineage.xml` checks out `LineageOS/android_device_qcom_sepolicy` twice: the generic branch at `device/qcom/sepolicy`, and `lineage-17.1-legacy` at `device/qcom/sepolicy-legacy`. The latter is the correct policy source for MSM8916. The OPPO vendor repository's generated `A33/BoardConfigVendor.mk` contains no policy integration.
+The manifest and upstream makefile were read directly from the LineageOS 17.1 sources. The device's `lineage.dependencies` does not need a duplicate project entry for the manifest-provided checkout.
 
-### Local rules reference Qualcomm symbols
+## 2. Qualcomm symbols checked against legacy policy
 
-- `sepolicy/hal_gnss_default.te`: `location_data_file`, `qmuxd`, `qmuxd_socket`.
-- `sepolicy/hal_light_default.te`: `sysfs_leds`, `sysfs_graphics`.
-- `sepolicy/hal_power_default.te`: `proc_touchpanel`.
+The local rules use Qualcomm domains/types including `qmuxd`, `qmuxd_socket`, `location_data_file`, `sysfs_graphics`, `netmgrd`, `rmt_storage`, `wcnss_service`, `thermal-engine`, `thermal_device`, `battery_data_device`, `fm_radio_device`, and `sysfs_spmi_dev`.
 
-The LineageOS 17.1 legacy Qualcomm common policy source was checked directly: `common/file.te` defines `qmuxd_socket`, `location_data_file`, `sysfs_graphics`, `firmware_file`, and `persist_file`; `common/qmuxd.te` defines the `qmuxd` domain. The Android 10 platform public policy defines `sysfs_leds`. The legacy makefile adds the `msm8916` platform directory, which exists in that branch. These source checks resolve the named symbols used by the inspected GNSS/light rules, but do not replace a complete policy compile.
+The legacy Qualcomm sources were inspected:
+- `common/file.te` declares `qmuxd_socket`, `location_data_file`, `sysfs_graphics`, `firmware_file`, `persist_file`, and other common types.
+- `common/qmuxd.te` declares the `qmuxd` domain.
+- `common/netmgrd.te`, `common/rmt_storage.te`, `common/wcnss_service.te`, and `common/thermal-engine.te` declare the corresponding daemon domains and rules.
+- `common/device.te` declares device types including `thermal_device`, `battery_data_device`, and `fm_radio_device`.
+- `common/sensors.te` provides the Qualcomm sensors domain and associated policy.
 
-### DT2W sysfs path
+This resolves the previously suspected missing-source dependency for the inspected symbols. It is not a substitute for compiling the complete merged policy.
 
-`rootdir/etc/init.qcom.rc` contains `chown system system /sys/android_touch/doubletap2wake` and `chmod 0660 /sys/android_touch/doubletap2wake`. `sepolicy/file.te` declares `proc_touchpanel` as `fs_type, sysfs_type`. The original `file_contexts` labeled only the leaf node, while `hal_power_default.te` also grants directory search on that type. The source fix now labels `/sys/android_touch(/.*)?`, covering the parent directory and descendants. The comment in `hal_power_default.te` was corrected to identify the DT2W sysfs node rather than `/proc/touchpanel`.
+## 3. Duplicate type declarations
 
-The inspected kernel touchscreen implementations create `/proc/touchpanel/...` entries, but the available source scan did not establish the implementation that creates `/sys/android_touch/doubletap2wake`. Therefore, device runtime existence and actual AVC behavior remain unverified; no claim of successful DT2W operation is made.
+The Qualcomm legacy `common/file.te` owns `firmware_file` and `persist_file`. The duplicate declarations were removed from `sepolicy_tmp/file.te`; the file now documents that ownership. Local `sepolicy_tmp/file_contexts` remains in place for the device's firmware and persist paths.
 
-### Temporary policy directory
+## 4. DT2W references removed because the selected kernel does not implement the node
 
-`sepolicy_tmp` contains `file.te` and `file_contexts`. Qualcomm common `file.te` owns the `firmware_file` and `persist_file` declarations. On this branch, the duplicate local type declarations have been removed while the `/firmware` and `/persist` file-context labels remain. This is a source-level correction; the policy compiler must confirm it.
+The device init script previously attempted to chmod/chown `/sys/android_touch/doubletap2wake`, and local policy declared `proc_touchpanel` plus an allow rule and file-context label for `/sys/android_touch`.
 
-### Upstream integration pattern
+The selected kernel repository/branch (`yashraj22/kernel_oppo_A37f:lineage-17.1`) was inspected through its complete recursive Git tree. It contains no `doubletap2wake`, `sweep2wake`, or `android_touch` implementation. Therefore, the device tree was configuring a sysfs node that the selected kernel source does not create.
 
-The legacy LineageOS 17.1 Qualcomm `sepolicy.mk` adds `common`, `ssg`, `msm8916`, `legacy-common`, and platform public/private policy directories. Its debug-build stanza sets `SELINUX_IGNORE_NEVERALLOWS := true`; this device overrides that value to `false` immediately after including the makefile, preserving the C4 neverallow-enforcement requirement.
+To remove this unsupported, misleading configuration, this branch:
+- removes the DT2W `chown`/`chmod` commands from `rootdir/etc/init.qcom.rc`;
+- removes the `proc_touchpanel` type declaration;
+- removes the DT2W-specific `hal_power_default` allow rules;
+- removes the `/sys/android_touch` file-context label.
 
-References:
-- https://github.com/LineageOS/android_device_qcom_sepolicy/blob/lineage-17.1-legacy/sepolicy.mk
-- https://github.com/LineageOS/android_device_qcom_sepolicy/tree/lineage-17.1-legacy/common
-- https://github.com/LineageOS/android_system_sepolicy/tree/lineage-17.1/public
+This does **not** add DT2W support. DT2W requires a real kernel implementation and should be considered a separate kernel feature task.
 
-## Findings
+## 5. Current source status
 
-| Finding | Status | Evidence / reason |
-|---|---|---|
-| Qualcomm legacy policy integration | **SOURCE FIX APPLIED** | Manifest checks out `device/qcom/sepolicy-legacy`; `BoardConfig.mk` includes its makefile for MSM8916. The legacy debug neverallow bypass is explicitly overridden to `false`. Policy compile pending. |
-| Named Qualcomm/platform symbols | **SOURCE AUDIT PASSED FOR INSPECTED RULES** | `qmuxd`, `qmuxd_socket`, `location_data_file`, `sysfs_graphics`, `sysfs_leds`, `firmware_file`, and `persist_file` declarations were located in the expected legacy Qualcomm or Android platform policy sources. Full compile remains pending. |
-| `sepolicy_tmp` duplicate type risk | **SOURCE FIX APPLIED** | Duplicate local `firmware_file` and `persist_file` declarations removed; local file_contexts retained. Compiler confirmation pending. |
-| DT2W sysfs labeling | **SOURCE FIX APPLIED / NODE CHECK PENDING** | `rootdir/etc/init.qcom.rc` sets owner/mode on `/sys/android_touch/doubletap2wake`; `sepolicy/file.te` declares `proc_touchpanel` with `sysfs_type`; `file_contexts` now labels `/sys/android_touch(/.*)?` so the directory and node receive the same type. Kernel runtime node existence still needs device verification. |
-| Allow-rule correctness | **NOT VALIDATED** | No compiler output or AVC evidence supports changing permissions. |
-| Enforcing / neverallow compliance | **NOT VALIDATED** | No successful Android 10 policy build with neverallow checks is available. |
+| Item | Result |
+|---|---|
+| MSM8916 legacy Qualcomm policy path | **Applied** |
+| LineageOS manifest checkout path | **Verified** |
+| Neverallow bypass override | **Applied** |
+| Duplicate Qualcomm firmware/persist types | **Removed locally** |
+| Referenced Qualcomm domains/types | **Source-checked for the inspected rules** |
+| Unsupported DT2W init and SELinux references | **Removed** |
+| Complete Android 10 SELinux policy compile | **Not run** |
+| Neverallow compiler validation | **Not run** |
+| Target-device AVC / enforcing boot test | **Not run** |
 
-## Safe next steps
+## 6. Required validation before C7 can be closed
 
-1. Confirm the exact ROM manifest used for the build matches LineageOS 17.1 default manifest and includes `snippets/lineage.xml`.
-2. Run the Android 10 SELinux policy build in enforcing mode with neverallow checks; inspect the effective `vendor_sepolicy.conf` input and compiler output.
-3. Verify `/sys/android_touch/doubletap2wake` exists on the target kernel/device and inspect its actual SELinux label and AVCs.
-4. Fix only errors emitted by the policy compiler, then test AVCs on the target device.
+1. Sync the exact LineageOS 17.1 manifest, including `device/qcom/sepolicy-legacy` at `lineage-17.1-legacy`.
+2. Run the target product's SELinux policy build with `SELINUX_IGNORE_NEVERALLOWS=false`; retain the complete build log and effective policy input list.
+3. Resolve any actual duplicate declarations, undefined symbols, neverallow violations, and file-context regex errors reported by the compiler. Do not add broad allow rules to silence errors.
+4. Build and boot the ROM on the target A33 hardware in enforcing mode.
+5. Capture AVC denials from boot and exercise GNSS, sensors, lights, power, Wi-Fi, modem/radio and storage. Add only narrowly justified rules based on real denials.
+6. Confirm `getenforce` reports `Enforcing` and that no neverallow bypass is active.
 
-## Limitations
+## 7. Limitations
 
-No full ROM build, SELinux policy compile, device boot, or runtime AVC test was run. This is a source audit, not a declaration that C7 is complete. The unavailable Freebuff C6–C10 branch has not been independently diffed.
+No full Android source checkout/build environment, SELinux policy compiler run, target device boot, or runtime AVC log was available in this task. Accordingly, this report records source changes and source-level checks only. C7 remains **partially remediated, pending compile and hardware validation**.
