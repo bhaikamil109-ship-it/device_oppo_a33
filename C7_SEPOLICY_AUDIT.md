@@ -57,6 +57,15 @@ The legacy Qualcomm sources were inspected:
 
 This source-check resolves the previously suspected missing-source dependency for the inspected symbols. It is not a substitute for compiling the complete merged policy.
 
+## 2A. Cross-layer type ownership check
+
+A follow-up check confirmed that the local light HAL rules do not rely on an undefined `sysfs_leds` type:
+- Android 10 / LineageOS 17.1 platform policy declares `sysfs_leds` in `android_system_sepolicy/public/file.te`.
+- The same platform policy's `public/hal_light.te` grants the standard `hal_light` access to this type.
+- Qualcomm legacy `common/file.te` declares `sysfs_graphics`, which is referenced by the local light HAL rule.
+
+Therefore, `sysfs_leds` is platform-owned, while `sysfs_graphics` is Qualcomm-common-owned. No duplicate local type declaration or broad permission was added. This is source-level ownership verification only; it does not establish successful compilation of the complete merged policy.
+
 ## 3. Duplicate type declarations
 
 The Qualcomm legacy `common/file.te` owns `firmware_file` and `persist_file`. Duplicate declarations were removed from `sepolicy_tmp/file.te`; the file now documents that ownership. Local `sepolicy_tmp/file_contexts` remains for the device firmware and persist paths.
