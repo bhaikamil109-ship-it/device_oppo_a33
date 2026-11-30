@@ -38,8 +38,7 @@ The upstream repository and exact revision were verified to contain `sepolicy.mk
 include device/qcom/sepolicy-legacy/sepolicy.mk
 SELINUX_IGNORE_NEVERALLOWS := false
 BOARD_SEPOLICY_DIRS += \
-    $(PLATFORM_PATH)/sepolicy \
-    $(PLATFORM_PATH)/sepolicy_tmp
+    $(PLATFORM_PATH)/sepolicy
 ```
 
 The legacy makefile enables `SELINUX_IGNORE_NEVERALLOWS := true` for userdebug/eng builds. The device BoardConfig explicitly overrides it to `false` immediately after the include. The dependency declaration and BoardConfig path now agree.
