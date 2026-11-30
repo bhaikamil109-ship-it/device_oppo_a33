@@ -11,8 +11,6 @@
 #Power
 /system/vendor/bin/hw/android\.hardware\.power@1\.0-service\.a6000             u:object_r:hal_power_default_exec:s0
 
-# Double-tap-to-wake sysfs directory and node.
-/sys/android_touch(/.*)?                  u:object_r:proc_touchpanel:s0
 
 # HALs
 /system/vendor/bin/hw/android\.hardware\.usb@1\.0-service\.cyanogen_8916       u:object_r:hal_usb_default_exec:s0
