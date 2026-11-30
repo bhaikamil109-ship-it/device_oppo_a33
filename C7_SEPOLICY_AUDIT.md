@@ -92,7 +92,7 @@ This does **not** add DT2W support. DT2W requires a real kernel implementation a
 | Explicit dependency checkout path | **Added** |
 | BoardConfig include and checkout path agree | **Verified in source** |
 | Neverallow bypass override | **Applied** |
-| Duplicate Qualcomm firmware/persist types | **Removed locally** |
+| Duplicate Qualcomm firmware/persist types and duplicate file-context entries | **Removed locally** |
 | Referenced Qualcomm domains/types | **Source-checked for inspected rules** |
 | Unsupported DT2W init and SELinux references | **Removed** |
 | Complete Android 10 SELinux policy compile | **Not run** |
