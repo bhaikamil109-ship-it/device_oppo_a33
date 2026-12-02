@@ -38,7 +38,8 @@ These checks do **not** compile Android, kernel, HALs or SELinux policy, validat
 VINTF schemas, or prove runtime functionality.
 
 See [the current evidence report](docs/A33F_REMEDIATION_2026-12-02.md) for the
-branch reconstruction, identity mapping, actual changes, test results, missing
-build prerequisites and next steps. `G0_RECONCILIATION.md` is preserved historical
+identity mapping, source findings, test evidence and remaining blockers. See the
+[branch consolidation report](docs/CONSOLIDATION_OPPO_A33F_2026-12-02.md) for the
+branch-by-branch reconciliation and publication history. `G0_RECONCILIATION.md` is preserved historical
 evidence; its provisional A33 target is superseded by the confirmed A33f target.
 `C7_SEPOLICY_AUDIT.md` describes the inherited policy work and pending validation.
