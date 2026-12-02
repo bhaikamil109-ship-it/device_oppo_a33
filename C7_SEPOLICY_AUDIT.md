@@ -1,7 +1,11 @@
 # C7 SELinux Remediation — MSM8916 / LineageOS 17.1
 
-Updated: 2026-11-30
-Branch: `phase2/c7-sepolicy-integration`
+Historical integration report, updated with a source-status correction on 2026-12-02.
+Original branch: `phase2/c7-sepolicy-integration`
+
+The confirmed target is now **OPPO A33f**. See
+[`docs/A33F_REMEDIATION_2026-12-02.md`](docs/A33F_REMEDIATION_2026-12-02.md)
+for current branch evidence, additional stale-type cleanup, and validation limits.
 Scope: source and dependency verification. No Android build host or target handset was available for policy compilation or runtime AVC testing.
 
 ## Status
@@ -67,7 +71,17 @@ Therefore, `sysfs_leds` is platform-owned, while `sysfs_graphics` is Qualcomm-co
 
 ## 3. Duplicate type declarations
 
-The Qualcomm legacy `common/file.te` owns `firmware_file` and `persist_file`. Duplicate declarations were removed from `sepolicy_tmp/file.te`; the file now documents that ownership. Local `sepolicy_tmp/file_contexts` remains for the device firmware and persist paths.
+The Qualcomm legacy `common/file.te` owns `firmware_file` and `persist_file`.
+The temporary directory `sepolicy_tmp/` and its duplicate type/context files were
+subsequently removed by commits `506ea42`, `1404267` and `d06b6b4`; they are not
+current policy inputs. Firmware/persist contexts are supplied by the legacy
+Qualcomm policy. The local `sepolicy` directory remains enabled.
+
+The 2026-12-02 follow-up also removed three remaining `proc_touchpanel` allow
+rules from `sepolicy/system_server.te` and `sepolicy/vold.te`. Commit `0d1a231`
+had already removed that type's declaration. No replacement declaration or broad
+permissions were added. Complete policy compilation is still blocked on the
+missing Android build workspace.
 
 ## 4. DT2W references removed because the selected kernel does not implement the node
 
@@ -103,7 +117,7 @@ This does **not** add DT2W support. DT2W requires a real kernel implementation a
 1. Sync device dependencies and verify the checkout exists at `device/qcom/sepolicy-legacy` at revision `lineage-17.1-legacy`.
 2. Run the target product SELinux policy build with `SELINUX_IGNORE_NEVERALLOWS=false`; retain the complete build log and effective policy input list.
 3. Resolve actual duplicate declarations, undefined symbols, neverallow violations, and file-context regex errors reported by the compiler. Do not add broad allow rules to silence errors.
-4. Build and boot the ROM on confirmed A33 hardware in enforcing mode.
+4. Build and, only with explicit flashing/boot authorization, boot the ROM on confirmed **OPPO A33f** hardware in enforcing mode.
 5. Capture AVC denials from boot and exercise GNSS, sensors, lights, power, Wi-Fi, modem/radio and storage. Add only narrowly justified rules based on real denials.
 6. Confirm `getenforce` reports `Enforcing` and no neverallow bypass is active.
 
