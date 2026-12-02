@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-PLATFORM_PATH := device/oppo/A33
+PLATFORM_PATH := device/oppo/A33f
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := MSM8916
@@ -42,7 +42,6 @@ BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_OFFSET := 0x00008000
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset 0x01000000 --tags_offset 0x00000100
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_SOURCE := kernel/oppo/msm8939
@@ -114,7 +113,6 @@ OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 # Audio
 AUDIO_FEATURE_ENABLED_MULTI_VOICE_SESSIONS := true
 AUDIO_FEATURE_ENABLED_SND_MONITOR := true
-AUDIO_FEATURE_ENABLED_SND_MONITOR := true
 BOARD_USES_ALSA_AUDIO := true
 BOARD_USES_GENERIC_AUDIO := true
 TARGET_USES_QCOM_MM_AUDIO := true
@@ -160,7 +158,6 @@ TARGET_PROCESS_SDK_VERSION_OVERRIDE := \
 # GPS
 TARGET_NO_RPC := true
 USE_DEVICE_SPECIFIC_GPS := true
-SELINUX_IGNORE_NEVERALLOWS := true
 
 # Shim
 TARGET_LD_SHIM_LIBS := \
@@ -168,9 +165,18 @@ TARGET_LD_SHIM_LIBS := \
     /system/vendor/lib/libmmcamera2_stats_algorithm.so|libcamera_shim.so \
     /system/vendor/lib/hw/camera.vendor.msm8916.so|libshim_camera.so
 
-# SEpolicy
+# SEPolicy
+# lineage.dependencies explicitly checks out the MSM8916 legacy Qualcomm
+# policy at device/qcom/sepolicy-legacy (base manifest does not include it).
+include device/qcom/sepolicy-legacy/sepolicy.mk
+
+# The legacy makefile enables this bypass for userdebug/eng builds.
+# Keep neverallow enforcement enabled, as required by this device tree.
+SELINUX_IGNORE_NEVERALLOWS := false
+
+# Device-specific policy is added after the Qualcomm common policy.
 BOARD_SEPOLICY_DIRS += \
-    $(PLATFORM_PATH)/sepolicy_tmp
+    $(PLATFORM_PATH)/sepolicy
 
 # Wi-Fi
 BOARD_HAS_QCOM_WLAN := true
@@ -186,4 +192,4 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 WIFI_HIDL_FEATURE_DISABLE_AP_MAC_RANDOMIZATION := true
 
 # Proprietary Prebuilt
--include vendor/oppo/A33/BoardConfigVendor.mk
+-include vendor/oppo/A33f/BoardConfigVendor.mk

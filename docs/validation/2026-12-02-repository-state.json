@@ -1,0 +1,44 @@
+{
+  "date_utc": "2026-12-02",
+  "remote_default_branch": "lineageos-17.1",
+  "session_branch": "arena/fd0ddc45-device-oppo-a33",
+  "initial_head": "4166ad94e87a59e746a1976e528ec3170e3766a2",
+  "inherited_baseline": "ce37015e51f0aa679670d81449c042f1925b9b09",
+  "remote_heads_at_fetch": {
+    "origin/HEAD": "4166ad94e87a59e746a1976e528ec3170e3766a2",
+    "origin/lineageos-17.1": "4166ad94e87a59e746a1976e528ec3170e3766a2",
+    "origin/phase1/source-cleanup": "499de3e068becbf53101320b47bf866ee7148789",
+    "origin/phase2/c4-p0-remediation": "43998f12659a9589b7136daadaded1a93c9d36b4",
+    "origin/phase2/c7-selinux-audit": "2b9b69346b9aa71be06a0acd74dab57599cf2e38",
+    "origin/phase2/c7-sepolicy-integration": "ce37015e51f0aa679670d81449c042f1925b9b09",
+    "origin/phase2/g0-verified-fixes": "f96d658ddea22e7d938ecec3641c7adde3bdf23a"
+  },
+  "external_sources": {
+    "vendor": {
+      "repository": "rvvishal/OPPO_A33f_VENDOR_LOS17.1",
+      "sha": "cbfaa5c825da93e08c76426c4ae1780fd6e19229",
+      "recursive_tree_entries": 527,
+      "truncated": false
+    },
+    "kernel": {
+      "repository": "yashraj22/kernel_oppo_A37f",
+      "sha": "82343f085d2ec38ff98b0b6d64b04f066fba6050",
+      "recursive_tree_entries": 49972,
+      "truncated": false
+    },
+    "qcom": {
+      "repository": "LineageOS/android_device_qcom_sepolicy",
+      "sha": "22b912cbdddc152f56368d75f508e95bc0967ea6",
+      "recursive_tree_entries": 447,
+      "truncated": false
+    },
+    "platform_policy": {
+      "repository": "LineageOS/android_system_sepolicy",
+      "sha": "b052c214f3ca11d2bbe09b6d34e0ce693fdc8d92"
+    },
+    "android_build": {
+      "repository": "LineageOS/android_build",
+      "sha": "71a47798ac090b81c6b7db0b5c470f1fa3e604cd"
+    }
+  }
+}

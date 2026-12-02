@@ -1,0 +1,18 @@
+test_a33f_checkout_and_board_discovery (test_source_contracts.SourceContracts.test_a33f_checkout_and_board_discovery) ... ok
+test_device_makefiles_enabled_for_a33f_only (test_source_contracts.SourceContracts.test_device_makefiles_enabled_for_a33f_only) ... ok
+test_legacy_policy_dependency (test_source_contracts.SourceContracts.test_legacy_policy_dependency) ... ok
+test_local_product_copy_sources_exist (test_source_contracts.SourceContracts.test_local_product_copy_sources_exist) ... ok
+test_neverallow_override_after_legacy_include (test_source_contracts.SourceContracts.test_neverallow_override_after_legacy_include) ... ok
+test_no_duplicate_product_properties (test_source_contracts.SourceContracts.test_no_duplicate_product_properties) ... ok
+test_product_identity (test_source_contracts.SourceContracts.test_product_identity) ... ok
+test_removed_touchpanel_type_has_no_references (test_source_contracts.SourceContracts.test_removed_touchpanel_type_has_no_references) ... ok
+test_shell_syntax (test_source_contracts.SourceContracts.test_shell_syntax) ... ok
+test_single_sound_monitor_assignment (test_source_contracts.SourceContracts.test_single_sound_monitor_assignment) ... ok
+test_swap_and_sensor_contracts (test_source_contracts.SourceContracts.test_swap_and_sensor_contracts) ... ok
+test_vendor_identity_paths (test_source_contracts.SourceContracts.test_vendor_identity_paths) ... ok
+test_xml_well_formedness (test_source_contracts.SourceContracts.test_xml_well_formedness) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.077s
+
+OK
