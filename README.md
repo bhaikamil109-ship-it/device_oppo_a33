@@ -1,21 +1,44 @@
-# Device configuration for Oppo A33(A33f, A33fw, A33m)
+# OPPO A33f — LineageOS 17.1 / Android 10
 
-#################################################
-==================================================
-Basic   | Spec Sheet
--------:|:-------------------------
-CPU     | Quad-core 1.2 GHz ARM® Cortex™ A53
-CHIPSET | Qualcomm MSM8916 Snapdragon 410
-GPU     | Adreno 306
-ROM     | 16GB 
-RAM     | 1GB
-Shipped Android Version | Android 5.1
-Ext-Storage | Expandable upto 64GB
-Battery | 2630 mAh
-Display | 720 x 1280 pixels, 5.0"  (~294 ppi pixel density)
-Rear Camera  | 8 MP, f/2.0, 1/3.2", 1.4µm, AF
-Front Camera | 5 MP, f/2.4, 1/4"
-Release Date | June 2016
+The confirmed **project target is OPPO A33f**. This does not establish that
+other A33/A33fw/A33m variants, the selected A37f kernel, or the selected vendor
+blobs are hardware-compatible. No successful ROM build or physical-device boot
+has been verified in this session. Do not flash this source as a validated ROM.
 
-![lenovo a6000](https://fdn2.gsmarena.com/vv/pics/oppo/oppo-a33-1.jpg)
+## Android source checkout layout
 
+This repository must be checked out at **`device/oppo/A33f`** inside a full
+LineageOS 17.1 source tree. Android 10 discovers `BoardConfig.mk` by
+`PRODUCT_DEVICE` (`A33f`); leaving this checkout at `device/oppo/A33` will not
+match that discovery rule. Update any external local-manifest project path to
+`device/oppo/A33f`, and remove the obsolete duplicate checkout from that build
+workspace through your normal manifest workflow. Do not keep two copies of this
+device tree in one Android source workspace.
+
+The existing build alias remains **`lineage_A33-userdebug`**, registered in
+`AndroidProducts.mk`; it is not a claim that generic A33 hardware is supported.
+The source-level `PRODUCT_DEVICE`, `PRODUCT_MODEL`, OTA assertion, local module
+gate and selected vendor module gate are now aligned on `A33f`.
+
+Dependencies are declared in `lineage.dependencies`. The kernel is selected from
+`yashraj22/kernel_oppo_A37f:lineage-17.1`, and vendor sources from
+`rvvishal/OPPO_A33f_VENDOR_LOS17.1:lineage-17.1`. These are source selections,
+**not independently verified A33f hardware provenance**.
+
+## Validation
+
+Host-only source regression checks (Python 3, GNU Make, Bash and find):
+
+```sh
+python3 -m unittest discover -s tests -v
+git diff --check
+```
+
+These checks do **not** compile Android, kernel, HALs or SELinux policy, validate
+VINTF schemas, or prove runtime functionality.
+
+See [the current evidence report](docs/A33F_REMEDIATION_2026-12-02.md) for the
+branch reconstruction, identity mapping, actual changes, test results, missing
+build prerequisites and next steps. `G0_RECONCILIATION.md` is preserved historical
+evidence; its provisional A33 target is superseded by the confirmed A33f target.
+`C7_SEPOLICY_AUDIT.md` describes the inherited policy work and pending validation.
