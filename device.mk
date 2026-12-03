@@ -157,10 +157,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
-# Bluetooth
-PRODUCT_PACKAGES += \
-    libbt-vendor \
-
+# Bluetooth: the blob HAL android.hardware.bluetooth@1.0-impl-qti.so comes from
+# the vendor tree; libbt-vendor has no source module and no blob entry, so it is
+# not packaged.
 PRODUCT_COPY_FILES += \
     prebuilts/vndk/v28/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libbase.so:$(TARGET_COPY_OUT_VENDOR)/lib/libbase-v28.so
 
@@ -189,9 +188,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.camera.cpp.duplication=false \
     persist.camera.hal.debug.mask=0
 
-# vendor_init
-PRODUCT_PACKAGES += \
-    libinit_msm8916
+# vendor_init: Q init never calls vendor_load_properties(), so
+# libinit_msm8916 is dead code on Android 10. The module is kept in init/
+# for reference only and is no longer packaged; its property work is
+# replaced by static values above (see docs/audit/O1_MASTER_RECONCILIATION_AUDIT.md).
 
 # GPS
 PRODUCT_PACKAGES += \
@@ -229,14 +229,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.bluetooth.sap=true \
     ro.qualcomm.bt.hci_transport=smd
 
-# Keymaster HAL
+# Keymaster HAL (soft-keymaster fallback in the 3.0 service is used; the
+# keystore.msm8916 blob has no provider in the declared dependency set)
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
-
-# Keystore
-PRODUCT_PACKAGES += \
-    keystore.msm8916
 
 PRODUCT_PACKAGES += InProcessNetworkStack
 PRODUCT_DISABLE_SCUDO := true
@@ -261,6 +258,12 @@ PRODUCT_PACKAGES += \
     init.recovery.qcom.rc \
     ueventd.qcom.rc
 
+# Android 10 first-stage init can only read fstab.{hardware} from the ramdisk
+# (no device-tree fstab; /vendor is not mounted yet). Copy the fstab into the
+# boot ramdisk so /system can be first-stage mounted on this non-SAR device.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+
 # For config.fs
 PRODUCT_PACKAGES += \
     fs_config_files
@@ -276,6 +279,11 @@ PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml
 
 # Media
+# All twelve OMX modules are provided by hardware/qcom/media at the
+# lineage-17.1-caf-msm8916 branch (its root Android.mk includes
+# mm-video-v4l2 and libc2dcolorconvert for msm8916; mm-core builds both
+# libOmxCore and libmm-omxcore). Add the repo to lineage.dependencies with
+# that revision; see docs/audit/O1_MASTER_RECONCILIATION_AUDIT.md.
 PRODUCT_PACKAGES += \
     libmm-omxcore \
     libOmxAacEnc \
@@ -363,8 +371,6 @@ PRODUCT_PACKAGES += \
 
 # RIL
 PRODUCT_PACKAGES += \
-    libcnefeatureconfig \
-    librmnetctl \
     libxml2
 
 # Baseband Fix
@@ -446,18 +452,25 @@ PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
 
+# dalvik heap profile: static replication of the 2GB branch of the removed
+# vendor-init library (libinit_msm8916 set these RAM-adaptively on N; Q init
+# never calls vendor_load_properties, so the values must be static here).
+# A33f is a 2 GB device per public specification (confirm with
+# /proc/meminfo on hardware; heapgrowthlimit/heapsize follow the CAF 2 GB
+# profile: 256m/512m).
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapstartsize=16m \
-    dalvik.vm.heapgrowthlimit=128m \
-    dalvik.vm.heapsize=256m \
+    dalvik.vm.heapgrowthlimit=256m \
+    dalvik.vm.heapsize=512m \
     dalvik.vm.heaptargetutilization=0.75 \
-    dalvik.vm.heapminfree=512k \
+    dalvik.vm.heapminfree=2m \
     dalvik.vm.heapmaxfree=8m \
     dalvik.vm.zygotemaxfailedboots=5 \
     dalvik.vm.foreground-heap-growth-multiplier=2.0 \
     dalvik.vm.dex2oat-flags=--no-watch-dog \
     dalvik.vm.dex2oat-swap=false \
     dalvik.vm.dex2oat-threads=2 \
+    ro.vendor.qti.sys.fw.bg_apps_limit=17 \
     ro.vendor.qti.am.reschedule_service=true \
     sys.use_fifo_ui=1
 
@@ -488,9 +501,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy
 
-# Sensors
+# Sensors (the ISensors passthrough HAL still needs its service binary to
+# register with hwservicemanager)
 PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0-impl \
+    android.hardware.sensors@1.0-service \
     accelcal \
     AccCalibration \
     sensord \

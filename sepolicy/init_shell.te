@@ -1,3 +1,8 @@
 allow qti_init_shell rootfs:dir { open read };
 allow qti_init_shell audio_device:chr_file rw_file_perms;
 allow qti_init_shell audio_device:dir r_dir_perms;
+
+# set_baseband.sh sets gsm.version.baseband; the gsm.* prefix maps to
+# radio_prop (system/sepolicy private/property_contexts) and sepolicy-legacy
+# common/init_shell.te already grants set_prop(qti_init_shell, radio_prop),
+# so no device-side rule is needed.

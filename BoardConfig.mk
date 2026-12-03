@@ -43,11 +43,14 @@ BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset 0x01000000 --tags_offset 0x00000100
-BOARD_KERNEL_IMAGE_NAME := Image
+# Android 10 (LineageOS 17.1) has no BOARD_KERNEL_SEPARATED_DT / dtbTool support.
+# The kernel must ship the DTB appended to the compressed image; the msm8916
+# bootloader selects the correct appended DTB by board ID at boot.
+# The selected kernel (yashraj22/kernel_oppo_A37f) builds Image.gz-dtb and its
+# dtb-y list contains msm8916-mtp-15399.dtb (CONFIG_MACH_15399=y).
+BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_SOURCE := kernel/oppo/msm8939
-BOARD_KERNEL_SEPARATED_DT := true
 TARGET_KERNEL_ARCH := arm64
-TARGET_CUSTOM_DTBTOOL := dtbToolOppo
 TARGET_KERNEL_CONFIG := lineageos_a37f_defconfig
 
 # File System
@@ -82,9 +85,11 @@ endif
 DISABLE_APEX_TEST_MODULE := true
 
 # Init
-TARGET_INIT_VENDOR_LIB := libinit_msm8916
-TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
-TARGET_RECOVERY_DEVICE_MODULES := libinit_msm8916
+# Android 10 init has no vendor init libraries: init.cpp/main.cpp never call
+# vendor_load_properties() (TARGET_INIT_VENDOR_LIB / TARGET_PLATFORM_DEVICE_BASE
+# had no build-system consumer). libinit_msm8916 remains in init/ as reference
+# source only; it is not packaged and its property work is replaced statically
+# in device.mk (see docs/audit/O1_MASTER_RECONCILIATION_AUDIT.md).
 
 # Security Patch Level
 VENDOR_SECURITY_PATCH := 2016-01-01
@@ -95,7 +100,8 @@ MALLOC_SVELTE := true
 
 # HIDL
 DEVICE_MANIFEST_FILE := $(PLATFORM_PATH)/manifest.xml
-DEVICE_MATRIX_FILE := $(PLATFORM_PATH)/compatibility_matrix.xml
+# DEVICE_MATRIX_FILE is not consumed by the Android 10 build; the framework
+# compatibility matrix comes from the platform itself.
 PRODUCT_VENDOR_MOVE_ENABLED := true
 
 # Display

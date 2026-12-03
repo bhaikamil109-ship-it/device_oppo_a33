@@ -143,6 +143,127 @@ class SourceContracts(unittest.TestCase):
         self.assertEqual(read("configs/sensors/_hals.conf").strip(), "sensors.msm8916.so")
         self.assertIn("LOCAL_MODULE := sensors.$(TARGET_BOARD_PLATFORM)", read("sensors/Android.mk"))
 
+    def test_fstab_first_stage_mount_contract(self):
+        # Android 10 first-stage init mounts /system only from entries with the
+        # first_stage_mount flag read from the boot ramdisk (no DT fstab on this
+        # device, /vendor is not mounted yet at that point).
+        fstab = read("rootdir/etc/fstab.qcom")
+        self.assertRegex(fstab, r"(?m)^/dev/block/bootdevice/by-name/system\s+/system\s+ext4\s+\S+\s+wait,first_stage_mount$")
+        self.assertNotRegex(fstab, r"(?m)^/dev/block/bootdevice/by-name/system\s+/system\s+ext4\s+\S+\s+wait,recoveryonly$")
+        self.assertIn(
+            "$(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom",
+            read("device.mk"),
+        )
+
+    def test_kernel_dtb_contract(self):
+        # LineageOS 17.1 (Android 10) has no BOARD_KERNEL_SEPARATED_DT or
+        # dtbTool support; the DTB must be appended to the kernel image.
+        board = read("BoardConfig.mk")
+        self.assertRegex(board, r"(?m)^BOARD_KERNEL_IMAGE_NAME\s*:=\s*Image\.gz-dtb$")
+        self.assertNotRegex(board, r"(?m)^BOARD_KERNEL_SEPARATED_DT\b")
+        self.assertNotRegex(board, r"(?m)^TARGET_CUSTOM_DTBTOOL\b")
+
+    def test_sensors_service_packaged(self):
+        self.assertIn("android.hardware.sensors@1.0-service", read("device.mk"))
+
+    def test_no_unprovidable_modules(self):
+        # These PRODUCT_PACKAGES entries have no source module in the platform
+        # and no blob entry in the declared vendor dependency set.
+        device_mk = read("device.mk")
+        for missing in ("libbt-vendor", "libcnefeatureconfig", "librmnetctl", "keystore.msm8916"):
+            self.assertNotRegex(device_mk, r"(?m)^\s+%s\s*\\?$" % re.escape(missing), missing)
+
+    def test_set_baseband_contract(self):
+        # /vendor/bin/sh does not exist on Android 10; init must exec the
+        # labeled script directly so it transitions to qti_init_shell.
+        init = read("rootdir/etc/init.qcom.rc")
+        self.assertIn("service set_baseband /system/vendor/bin/set_baseband.sh", init)
+        self.assertNotIn("/vendor/bin/sh", init)
+        self.assertIn("#!/system/bin/sh", read("rootdir/etc/set_baseband.sh"))
+        self.assertIn("/system/vendor/bin/set_baseband\\.sh", read("sepolicy/file_contexts"))
+        # O1: gsm.* maps to radio_prop and sepolicy-legacy common/init_shell.te
+        # already grants set_prop(qti_init_shell, radio_prop); the device-side
+        # duplicate rule was removed, so it must stay absent.
+        te = re.sub(r"#.*$", "", read("sepolicy/init_shell.te"), flags=re.M)
+        self.assertNotIn("set_prop(qti_init_shell, radio_prop)", te)
+
+    def test_thermal_engine_service(self):
+        self.assertIn("service thermal-engine /system/vendor/bin/thermal-engine", read("rootdir/etc/init.qcom.rc"))
+
+    def test_dead_boardconfig_vars_removed(self):
+        board = read("BoardConfig.mk")
+        for dead in ("TARGET_INIT_VENDOR_LIB", "TARGET_PLATFORM_DEVICE_BASE", "DEVICE_MATRIX_FILE"):
+            self.assertNotRegex(board, r"(?m)^%s\s*[:?+]?=" % re.escape(dead), dead)
+
+    def test_ueventd_no_duplicate_entries(self):
+        entries = re.findall(r"(?m)^(/dev/\S+)\s", read("rootdir/etc/ueventd.qcom.rc"))
+        self.assertEqual({e: n for e, n in collections.Counter(entries).items() if n > 1}, {})
+
+    # ---- O1 re-audit (2026-12-02): regression contracts for newly fixed
+    # defects; see docs/audit/O1_DEFECT_REGISTER.md ----
+
+    def test_dalvik_heap_static_2gb_profile(self):
+        # Q init never calls vendor_load_properties(), so the 2 GB branch of
+        # the removed libinit_msm8916 must be replicated statically (A33f
+        # ships 2 GB RAM; values follow the CAF 2 GB profile).
+        mk = read("device.mk")
+        for prop, value in (("dalvik.vm.heapstartsize", "16m"),
+                            ("dalvik.vm.heapgrowthlimit", "256m"),
+                            ("dalvik.vm.heapsize", "512m"),
+                            ("dalvik.vm.heaptargetutilization", "0.75"),
+                            ("dalvik.vm.heapminfree", "2m"),
+                            ("dalvik.vm.heapmaxfree", "8m"),
+                            ("ro.vendor.qti.sys.fw.bg_apps_limit", "17")):
+            self.assertRegex(mk, r"(?m)^\s*%s=%s\s*\\?$" % (re.escape(prop), re.escape(value)), prop)
+
+    def test_libinit_msm8916_not_packaged(self):
+        mk = re.sub(r"#.*$", "", read("device.mk"), flags=re.M)
+        self.assertNotRegex(mk, r"(?m)^\s+libinit_msm8916\s*(\\|$)")
+        # source retained for reference only
+        self.assertTrue((ROOT / "init/init_msm8916.cpp").exists())
+
+    def test_media_hal_repos_pinned_to_caf_msm8916(self):
+        deps = json.loads(read("lineage.dependencies"))
+        by_path = {d["target_path"]: d for d in deps}
+        for path, repo in (("hardware/qcom/audio", "LineageOS/android_hardware_qcom_audio"),
+                           ("hardware/qcom/display", "LineageOS/android_hardware_qcom_display"),
+                           ("hardware/qcom/media", "LineageOS/android_hardware_qcom_media")):
+            self.assertEqual(by_path[path]["revision"], "lineage-17.1-caf-msm8916", path)
+            self.assertEqual(by_path[path]["repository"], repo, path)
+        # the full 12-module OMX set survives (all buildable on the caf branch)
+        mk = read("device.mk")
+        for module in ("libmm-omxcore", "libOmxCore", "libOmxVdec", "libOmxVdecHevc",
+                       "libOmxSwVencHevc", "libOmxVenc", "libOmxVidcCommon",
+                       "libstagefrighthw"):
+            self.assertRegex(mk, r"(?m)^\s+%s\s*\\?\s*$" % re.escape(module), module)
+
+    def test_extra_lineage_dependency_repos(self):
+        deps = json.loads(read("lineage.dependencies"))
+        pairs = {(d["repository"], d.get("revision")) for d in deps}
+        self.assertIn(("LineageOS/android_packages_apps_FMRadio", "lineage-17.1"), pairs)
+        self.assertIn(("LineageOS/android_hardware_lineage_interfaces", "lineage-17.1"), pairs)
+
+    def test_file_contexts_matches_packaged_hidl_services(self):
+        ctx = read("sepolicy/file_contexts")
+        self.assertIn("/system/vendor/bin/hw/android\\.hardware\\.light@2\\.0-service", ctx)
+        self.assertIn("/system/vendor/bin/hw/android\\.hardware\\.usb@1\\.0-service", ctx)
+        self.assertIn("/system/vendor/bin/set_baseband\\.sh", ctx)
+        # undefined prop type must stay out of device policy
+        self.assertNotIn("qemu_hw_mainkeys_prop", read("sepolicy/priv_app.te"))
+
+    def test_init_shell_radio_prop_left_to_legacy(self):
+        te = re.sub(r"#.*$", "", read("sepolicy/init_shell.te"), flags=re.M)
+        self.assertNotIn("set_prop(qti_init_shell, radio_prop)", te)
+        self.assertIn("sepolicy-legacy", read("sepolicy/init_shell.te"))
+
+    def test_dead_files_and_foreign_branding_removed(self):
+        self.assertFalse((ROOT / "apns-conf.xml").exists())
+        self.assertFalse((ROOT / "overlay/packages/apps/Settings/res/values/ancient_strings.xml").exists())
+        bdroid = read("bluetooth/bdroid_buildcfg.h")
+        self.assertIn('BTM_DEF_LOCAL_NAME   "OPPO A33f"', bdroid)
+        self.assertNotIn("Kraft-A6000", bdroid)
+        self.assertIn("OPPO A33f", read("overlay/frameworks/base/core/res/res/values/strings.xml"))
+
 
 if __name__ == "__main__":
     unittest.main()

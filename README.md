@@ -38,8 +38,22 @@ These checks do **not** compile Android, kernel, HALs or SELinux policy, validat
 VINTF schemas, or prove runtime functionality.
 
 See [the current evidence report](docs/A33F_REMEDIATION_2026-12-02.md) for the
-identity mapping, source findings, test evidence and remaining blockers. See the
+identity mapping, source findings, test evidence and remaining blockers. See
+[the phase3 full-source audit](docs/PHASE3_AUDIT_2026-12-02.md) for the latest
+session: first-stage-mount fstab fix, Image.gz-dtb kernel/DTB contract, sensors
+HAL service, vendor blob coverage analysis and remaining blockers. See the
 [branch consolidation report](docs/CONSOLIDATION_OPPO_A33F_2026-12-02.md) for the
 branch-by-branch reconciliation and publication history. `G0_RECONCILIATION.md` is preserved historical
 evidence; its provisional A33 target is superseded by the confirmed A33f target.
 `C7_SEPOLICY_AUDIT.md` describes the inherited policy work and pending validation.
+
+The O1 re-audit (2026-12-02) lives in [docs/audit/](docs/audit/): the
+[master reconciliation audit](docs/audit/O1_MASTER_RECONCILIATION_AUDIT.md)
+(Ancestry reproduction, PR #2 fix verification, libinit_msm8916 table, HAL provider
+chain resolution), the [defect register](docs/audit/O1_DEFECT_REGISTER.md), the
+[validation matrix](docs/audit/O1_VALIDATION_MATRIX.md), the
+[vendor blob audit](docs/audit/O1_VENDOR_BLOB_AUDIT.md) with
+[machine-readable inventory CSV](docs/audit/vendor_blob_inventory.csv) and
+[missing list](docs/audit/vendor_blob_missing.txt), the
+[board/boot audit](docs/audit/O1_BOARD_BOOT_AUDIT.md) and the
+[SELinux audit](docs/audit/O1_SELINUX_AUDIT.md).
