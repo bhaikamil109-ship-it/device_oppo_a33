@@ -230,12 +230,20 @@ class SourceContracts(unittest.TestCase):
                            ("hardware/qcom/media", "LineageOS/android_hardware_qcom_media")):
             self.assertEqual(by_path[path]["revision"], "lineage-17.1-caf-msm8916", path)
             self.assertEqual(by_path[path]["repository"], repo, path)
-        # the full 12-module OMX set survives (all buildable on the caf branch)
+        # the OMX set survives (all buildable on the caf branch)
         mk = read("device.mk")
-        for module in ("libmm-omxcore", "libOmxCore", "libOmxVdec", "libOmxVdecHevc",
+        for module in ("libOmxCore", "libOmxVdec", "libOmxVdecHevc",
                        "libOmxSwVencHevc", "libOmxVenc", "libOmxVidcCommon",
                        "libstagefrighthw"):
             self.assertRegex(mk, r"(?m)^\s+%s\s*\\?\s*$" % re.escape(module), module)
+
+    def test_no_module_blob_install_collisions(self):
+        # The rvvishal vendor makefile copies these prebuilts into the same
+        # install paths the source modules would take; packaging both is a
+        # fatal duplicate-install build error (O1 full-project scan).
+        mk = re.sub(r"#.*$", "", read("device.mk"), flags=re.M)
+        for module in ("libmm-omxcore", "libwcnss_qmi"):
+            self.assertNotRegex(mk, r"(?m)^\s+%s\s*(\\|$)" % re.escape(module), module)
 
     def test_extra_lineage_dependency_repos(self):
         deps = json.loads(read("lineage.dependencies"))
@@ -263,6 +271,47 @@ class SourceContracts(unittest.TestCase):
         self.assertIn('BTM_DEF_LOCAL_NAME   "OPPO A33f"', bdroid)
         self.assertNotIn("Kraft-A6000", bdroid)
         self.assertIn("OPPO A33f", read("overlay/frameworks/base/core/res/res/values/strings.xml"))
+
+    # ---- O1 post-merge scan round 2 (2026-12-02) ----
+
+    def test_rild_provided_by_platform_inheritance(self):
+        # AOSP Q telephony_vendor.mk carries PRODUCT_PACKAGES := rild; it is
+        # reached through full_base_telephony.mk -> telephony.mk, so the
+        # device must keep inheriting full_base_telephony.mk and must NOT
+        # re-declare rild (D-O1-14 closed as a false positive).
+        self.assertIn("inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk",
+                      read("lineage_A33.mk"))
+
+    def test_unprovidable_qti_hal_entries_trimmed(self):
+        # cryptfshw service source was deleted upstream, perf/iop are never
+        # declared by official msm8916-common, and the vendor tree ships no
+        # service binaries for any of them (D-O1-15/D-O1-16).
+        root = ET.fromstring(read("manifest.xml"))
+        names = [h.findtext("name") for h in root.iter("hal")]
+        for banned in ("vendor.qti.hardware.cryptfshw", "vendor.qti.hardware.perf", "vendor.qti.hardware.iop"):
+            self.assertNotIn(banned, names, banned)
+        self.assertNotRegex(re.sub(r"#.*$", "", read("device.mk"), flags=re.M),
+                            r"(?m)^\s+vendor\.qti\.hardware\.cryptfshw@1\.0-base\s*(\\|$)")
+
+    def test_alt_vendor_blob_supplement(self):
+        # D-O1-17: 9 of the 34 missing blobs are recovered from
+        # ZChrySA/proprietary_vendor_oppo_a33f (vendor/oppo-alt).
+        deps = json.loads(read("lineage.dependencies"))
+        alt = [d for d in deps if d["repository"] == "ZChrySA/proprietary_vendor_oppo_a33f"]
+        self.assertEqual(len(alt), 1)
+        self.assertEqual(alt[0]["target_path"], "vendor/oppo-alt")
+        mk = read("device.mk")
+        for src in ("bin/btnvtool", "bin/hci_qcomm_init",
+                    "etc/firmware/cpp_firmware_v1_1_1.fw",
+                    "etc/firmware/cpp_firmware_v1_1_6.fw",
+                    "etc/firmware/cpp_firmware_v1_2_0.fw",
+                    "vendor/lib/libHevcSwDecoder.so",
+                    "vendor/lib/libmmcamera2_q3a_core.so",
+                    "vendor/lib/libwvdrm_L3.so",
+                    "vendor/lib/libWVStreamControlAPI_L3.so"):
+            self.assertIn("vendor/oppo-alt/proprietary/%s:" % src, mk, src)
+        # the blob that would collide with the source-built module stays out
+        self.assertNotIn("oppo-alt/proprietary/lib/libOmxVdecHevc.so", mk)
 
 
 if __name__ == "__main__":

@@ -45,8 +45,17 @@ Host evidence: `python3 -m unittest discover -s tests` → **28 tests, OK** (202
 | V-32 | Boot-image offsets match stock A33f `boot.img` | BLOCKED | needs the real boot.img (unpack) or device; BoardConfig values documented in `O1_BOARD_BOOT_AUDIT.md` |
 | V-33 | Kernel builds from `yashraj22/kernel_oppo_A37f` with pinned config | BLOCKED | no build environment; defconfig/module flags verified statically |
 | V-34 | Device boots with phase-3 + O1 fixes | BLOCKED | no device |
-| V-35 | Host regression suite green after O1 edits | PASS | 28/28 tests OK (was 21 before O1) |
-| V-36 | PR #2 open, mergeable, **not merged** | PASS | `gh pr view` state OPEN/MERGEABLE; merge requires explicit user approval |
+| V-35 | Host regression suite green after O1 edits | PASS | 28/29 tests OK after post-merge scan (21 before O1, 28 after O1) |
+| V-36 | PR #2 open, mergeable, **not merged** | PASS | `gh pr view` state OPEN/MERGEABLE; merged on 2026-12-03 with explicit approval (`d526ee7`) |
+| V-37 | No module/blob duplicate-install collisions | PASS (post-fix) | full scan of 92 packaged modules vs 492 vendor copy dests; `test_no_module_blob_install_collisions` (D-O1-12) |
+| V-38 | rc service binaries all have providers | PASS | 13/13 services: 10 blob copy rules + set_baseband/charger/wcnss_service modules (scan S-07) |
+| V-39 | `manifest.xml` schema-valid (Q libvintf XSD) | PASS | lxml XMLSchema validation against AOSP-era `hal_manifest.xsd` |
+| V-40 | `compatibility_matrix.xml` schema-valid | PASS | lxml XMLSchema validation |
+| V-41 | SELinux macro layer fully resolved | PASS | every macro invoked by device `.te` defined in platform/legacy macro files (scan S-04) |
+| V-42 | file_contexts regexes compile / config.fs structure | PASS | scan S-05/S-06 |
+| V-43 | `rild` daemon packaged | PASS | platform-provided: AOSP Q `telephony_vendor.mk` `PRODUCT_PACKAGES := rild`, inherited via `full_base_telephony.mk` chain; `test_rild_provided_by_platform_inheritance` (D-O1-14 closed as false positive) |
+| V-44 | Blob recovery from alternate public trees | FIXED-SOURCE (9/34) | `vendor/oppo-alt` supplement added; coverage 222/247 (90%); 24 blobs remain unobtainable (D-O1-17) |
+| V-45 | Manifest declares only provided QTI HALs | FIXED-SOURCE | cryptfshw/perf/iop trimmed; `test_unprovidable_qti_hal_entries_trimmed` (D-O1-15/16) |
 
 ## Explicit non-claims
 

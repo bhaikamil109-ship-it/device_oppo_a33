@@ -268,9 +268,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     fs_config_files
 
-# Encryption
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.cryptfshw@1.0-base
+# vendor.qti.hardware.cryptfshw is NOT provided: the upstream service
+# module (vendor.qti.hardware.cryptfshw@1.0-service-qti.qsee) comes from a
+# repo LineageOS deleted, no Q-era source exists, and the declared vendor
+# dependency ships no cryptfshw binary. The manifest entry and the
+# unresolvable @1.0-base package were removed (O1 scan D-O1-15); FDE falls
+# back to the software crypto path. See docs/audit/O1_FULL_PROJECT_SCAN_2026-12-02.md.
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -279,13 +282,13 @@ PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml
 
 # Media
-# All twelve OMX modules are provided by hardware/qcom/media at the
+# All OMX components are provided by hardware/qcom/media at the
 # lineage-17.1-caf-msm8916 branch (its root Android.mk includes
-# mm-video-v4l2 and libc2dcolorconvert for msm8916; mm-core builds both
-# libOmxCore and libmm-omxcore). Add the repo to lineage.dependencies with
-# that revision; see docs/audit/O1_MASTER_RECONCILIATION_AUDIT.md.
+# mm-video-v4l2 and libc2dcolorconvert for msm8916; mm-core also builds
+# libmm-omxcore, but the vendor tree ships that library as a blob and
+# packaging both breaks the build with a duplicate install error — so it
+# stays blob-provided). See docs/audit/O1_FULL_PROJECT_SCAN_2026-12-02.md.
 PRODUCT_PACKAGES += \
-    libmm-omxcore \
     libOmxAacEnc \
     libOmxAmrEnc \
     libOmxCore \
@@ -414,8 +417,10 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi@1.0-service
 
 # Wifi
+# libwcnss_qmi is NOT packaged here: the vendor tree ships it as a blob
+# (A33f-vendor.mk copy rule), and building the qcwcn module alongside it
+# causes a duplicate install error. wcnss_service has no blob and is built.
 PRODUCT_PACKAGES += \
-    libwcnss_qmi \
     wcnss_service
 
 PRODUCT_PACKAGES += \
@@ -437,6 +442,25 @@ PRODUCT_COPY_FILES += \
 # USB HAL
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.cyanogen_8916
+
+# Supplementary blobs: the primary vendor dependency (rvvishal) misses a few
+# files that ship in the public ZChrySA/proprietary_vendor_oppo_a33f tree
+# (synced to vendor/oppo-alt via lineage.dependencies). These copy rules
+# recover BT init tools, cpp camera firmware, the software HEVC decoder
+# component (its blob libmm-omxcore registry expects it) and the Widevine L3
+# pair. libOmxVdecHevc from the same tree is deliberately NOT copied: it is
+# built from hardware/qcom/media and the blob would collide. See
+# docs/audit/O1_FULL_PROJECT_SCAN_2026-12-02.md (D-O1-17).
+PRODUCT_COPY_FILES += \
+    vendor/oppo-alt/proprietary/bin/btnvtool:$(TARGET_COPY_OUT_VENDOR)/bin/btnvtool \
+    vendor/oppo-alt/proprietary/bin/hci_qcomm_init:$(TARGET_COPY_OUT_VENDOR)/bin/hci_qcomm_init \
+    vendor/oppo-alt/proprietary/etc/firmware/cpp_firmware_v1_1_1.fw:$(TARGET_COPY_OUT_VENDOR)/etc/firmware/cpp_firmware_v1_1_1.fw \
+    vendor/oppo-alt/proprietary/etc/firmware/cpp_firmware_v1_1_6.fw:$(TARGET_COPY_OUT_VENDOR)/etc/firmware/cpp_firmware_v1_1_6.fw \
+    vendor/oppo-alt/proprietary/etc/firmware/cpp_firmware_v1_2_0.fw:$(TARGET_COPY_OUT_VENDOR)/etc/firmware/cpp_firmware_v1_2_0.fw \
+    vendor/oppo-alt/proprietary/vendor/lib/libHevcSwDecoder.so:$(TARGET_COPY_OUT_VENDOR)/lib/libHevcSwDecoder.so \
+    vendor/oppo-alt/proprietary/vendor/lib/libmmcamera2_q3a_core.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmmcamera2_q3a_core.so \
+    vendor/oppo-alt/proprietary/vendor/lib/libwvdrm_L3.so:$(TARGET_COPY_OUT_VENDOR)/lib/libwvdrm_L3.so \
+    vendor/oppo-alt/proprietary/vendor/lib/libWVStreamControlAPI_L3.so:$(TARGET_COPY_OUT_VENDOR)/lib/libWVStreamControlAPI_L3.so
 
 # Hack
 PRODUCT_COPY_FILES += \
