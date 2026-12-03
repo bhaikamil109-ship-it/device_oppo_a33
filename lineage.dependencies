@@ -50,5 +50,11 @@
     "repository": "LineageOS/android_hardware_qcom_media",
     "target_path": "hardware/qcom/media",
     "revision": "lineage-17.1-caf-msm8916"
+  },
+  {
+    "remote": "github",
+    "repository": "ZChrySA/proprietary_vendor_oppo_a33f",
+    "target_path": "vendor/oppo-alt",
+    "revision": "master"
   }
 ]

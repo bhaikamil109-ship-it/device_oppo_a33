@@ -53,8 +53,9 @@ Host evidence: `python3 -m unittest discover -s tests` → **28 tests, OK** (202
 | V-40 | `compatibility_matrix.xml` schema-valid | PASS | lxml XMLSchema validation |
 | V-41 | SELinux macro layer fully resolved | PASS | every macro invoked by device `.te` defined in platform/legacy macro files (scan S-04) |
 | V-42 | file_contexts regexes compile / config.fs structure | PASS | scan S-05/S-06 |
-| V-43 | `rild` daemon packaged | OPEN | D-O1-14 — next-round fix candidate (NOT-TESTED) |
-| V-44 | Blob recovery from alternate public trees | OPEN | D-O1-17 — 10/34 recoverable; decision deferred |
+| V-43 | `rild` daemon packaged | PASS | platform-provided: AOSP Q `telephony_vendor.mk` `PRODUCT_PACKAGES := rild`, inherited via `full_base_telephony.mk` chain; `test_rild_provided_by_platform_inheritance` (D-O1-14 closed as false positive) |
+| V-44 | Blob recovery from alternate public trees | FIXED-SOURCE (9/34) | `vendor/oppo-alt` supplement added; coverage 222/247 (90%); 24 blobs remain unobtainable (D-O1-17) |
+| V-45 | Manifest declares only provided QTI HALs | FIXED-SOURCE | cryptfshw/perf/iop trimmed; `test_unprovidable_qti_hal_entries_trimmed` (D-O1-15/16) |
 
 ## Explicit non-claims
 

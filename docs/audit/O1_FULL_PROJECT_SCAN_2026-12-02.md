@@ -96,7 +96,21 @@ parser missed vendor makefile dests without a leading slash. After correcting th
   fork-and-merge the vendor trees. Both are repo-restructuring decisions — **deferred to the
   next round with explicit user approval** per the no-unilateral-vendor-swap rule.
 
-## 6. Status deltas (validation matrix)
+## 6. Round-2 fixes applied (same day, user-approved)
+
+| Item | Resolution |
+|---|---|
+| D-O1-14 `rild` | **CLOSED (false positive):** AOSP Q `target/product/telephony_vendor.mk` line 21-22 carries `PRODUCT_PACKAGES := rild`; the chain `lineage_A33.mk` → `full_base_telephony.mk` → `telephony.mk` → `telephony_vendor.mk` packages it automatically from `hardware/ril` (in stock manifest). No device change needed. |
+| D-O1-15 cryptfshw | **FIXED-SOURCE:** the service module upstream references (`…cryptfshw@1.0-service-qti.qsee`) comes from a repo LineageOS deleted; the sole surviving fork (LumosOS, pie) builds only `libcryptfs_hw`; the declared vendor tree ships no cryptfshw binary; `vendor/qcom/opensource/interfaces` is not in the LOS manifest and defines only the hidl stub. Manifest entry + `@1.0-base` package removed; FDE falls back to software crypto (graceful libcryptfs_hw path). |
+| D-O1-16 perf/iop | **FIXED-SOURCE:** official msm8916-common declares neither HAL; both manifest entries removed. `ro.vendor.extension_library`/`vendor.iop.*` props kept — `libqti-perfd-client.so` exists in the declared vendor tree. |
+| D-O1-17 blob recovery | **FIXED-SOURCE (9/34):** `ZChrySA/proprietary_vendor_oppo_a33f` added to `lineage.dependencies` (`vendor/oppo-alt`, master) with 9 `PRODUCT_COPY_FILES` rules: `btnvtool`, `hci_qcomm_init`, `cpp_firmware_v1_1_1/1_1_6/1_2_0`, `libHevcSwDecoder.so` (the blob `libmm-omxcore` registry expects it), `libmmcamera2_q3a_core.so`, `libwvdrm_L3.so`, `libWVStreamControlAPI_L3.so`. The 10th match (`lib/libOmxVdecHevc.so`) is deliberately NOT copied — that module is source-built and the blob would collide. Blob coverage: 213/247 → **222/247 (90%)**. Remaining 24 missing: 20 A33f camera sensor blobs, `perfd`, `lib64/libwpa_qmi_eap_proxy.so`, `libbt-vendor` — found in **no** public tree; BT remains provider-less (no source, no blob). |
+| Tests | 29 → **32** (`test_rild_provided_by_platform_inheritance`, `test_unprovidable_qti_hal_entries_trimmed`, `test_alt_vendor_blob_supplement`). |
+
+Hardware caveat (NOT-TESTED): the 9 supplemented blobs come from a public same-device tree
+(ZChrySA, "vendor blobs for oppo a33f"); their build/version identity was not verified against
+a stock A33f ROM dump — flagged as REPORTED-source, on-device verification BLOCKED.
+
+## 7. Status deltas (validation matrix)
 
 | Row | Claim | Old | New |
 |---|---|---|---|
