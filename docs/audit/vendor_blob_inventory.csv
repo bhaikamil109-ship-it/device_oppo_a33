@@ -1,0 +1,248 @@
+list,source,dest,status,vendor_path,elf_detail,class,no_hash_specified
+proprietary-files-qc.txt,bin/mm-qcamera-daemon,system/vendor/bin/mm-qcamera-daemon,VENDOR-DIFF-PATH,vendor/bin/mm-qcamera-daemon,,camera,False
+proprietary-files-qc.txt,vendor/lib/libjpegdhw.so,system/vendor/lib/libjpegdhw.so,VENDOR-COPY,vendor/lib/libjpegdhw.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libjpegehw.so,system/vendor/lib/libjpegehw.so,VENDOR-COPY,vendor/lib/libjpegehw.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_c2d_module.so,system/vendor/lib/libmmcamera2_c2d_module.so,VENDOR-COPY,vendor/lib/libmmcamera2_c2d_module.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_cpp_module.so,system/vendor/lib/libmmcamera2_cpp_module.so,VENDOR-COPY,vendor/lib/libmmcamera2_cpp_module.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_frame_algorithm.so,system/vendor/lib/libmmcamera2_frame_algorithm.so,VENDOR-COPY,vendor/lib/libmmcamera2_frame_algorithm.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_iface_modules.so,system/vendor/lib/libmmcamera2_iface_modules.so,VENDOR-COPY,vendor/lib/libmmcamera2_iface_modules.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_imglib_modules.so,system/vendor/lib/libmmcamera2_imglib_modules.so,VENDOR-COPY,vendor/lib/libmmcamera2_imglib_modules.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_isp_modules.so,system/vendor/lib/libmmcamera2_isp_modules.so,VENDOR-COPY,vendor/lib/libmmcamera2_isp_modules.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_is.so,system/vendor/lib/libmmcamera2_is.so,VENDOR-COPY,vendor/lib/libmmcamera2_is.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_pproc_modules.so,system/vendor/lib/libmmcamera2_pproc_modules.so,VENDOR-COPY,vendor/lib/libmmcamera2_pproc_modules.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_q3a_core.so,system/vendor/lib/libmmcamera2_q3a_core.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_sensor_modules.so,system/vendor/lib/libmmcamera2_sensor_modules.so,VENDOR-COPY,vendor/lib/libmmcamera2_sensor_modules.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_stats_algorithm.so,system/vendor/lib/libmmcamera2_stats_algorithm.so,VENDOR-COPY,vendor/lib/libmmcamera2_stats_algorithm.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_stats_modules.so,system/vendor/lib/libmmcamera2_stats_modules.so,VENDOR-COPY,vendor/lib/libmmcamera2_stats_modules.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_vpe_module.so,system/vendor/lib/libmmcamera2_vpe_module.so,VENDOR-COPY,vendor/lib/libmmcamera2_vpe_module.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera2_wnr_module.so,system/vendor/lib/libmmcamera2_wnr_module.so,VENDOR-COPY,vendor/lib/libmmcamera2_wnr_module.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_faceproc.so,system/vendor/lib/libmmcamera_faceproc.so,VENDOR-COPY,vendor/lib/libmmcamera_faceproc.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_hdr_gb_lib.so,system/vendor/lib/libmmcamera_hdr_gb_lib.so,VENDOR-COPY,vendor/lib/libmmcamera_hdr_gb_lib.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_hdr_lib.so,system/vendor/lib/libmmcamera_hdr_lib.so,VENDOR-COPY,vendor/lib/libmmcamera_hdr_lib.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_imglib.so,system/vendor/lib/libmmcamera_imglib.so,VENDOR-COPY,vendor/lib/libmmcamera_imglib.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_tintless_algo.so,system/vendor/lib/libmmcamera_tintless_algo.so,VENDOR-COPY,vendor/lib/libmmcamera_tintless_algo.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_tintless_bg_pca_algo.so,system/vendor/lib/libmmcamera_tintless_bg_pca_algo.so,VENDOR-COPY,vendor/lib/libmmcamera_tintless_bg_pca_algo.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_wavelet_lib.so,system/vendor/lib/libmmcamera_wavelet_lib.so,VENDOR-COPY,vendor/lib/libmmcamera_wavelet_lib.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_tuning.so,system/vendor/lib/libmmcamera_tuning.so,VENDOR-COPY,vendor/lib/libmmcamera_tuning.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmipl.so,system/vendor/lib/libmmipl.so,VENDOR-COPY,vendor/lib/libmmipl.so,ELF32 / ARM,other,False
+proprietary-files-qc.txt,vendor/lib/libmmjpeg.so,system/vendor/lib/libmmjpeg.so,VENDOR-COPY,vendor/lib/libmmjpeg.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmqjpeg_codec.so,system/vendor/lib/libmmqjpeg_codec.so,VENDOR-COPY,vendor/lib/libmmqjpeg_codec.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/liboemcamera.so,system/vendor/lib/liboemcamera.so,VENDOR-COPY,vendor/lib/liboemcamera.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libqomx_jpegenc.so,system/vendor/lib/libqomx_jpegenc.so,VENDOR-COPY,vendor/lib/libqomx_jpegenc.so,ELF32 / ARM,camera,False
+proprietary-files-qc.txt,vendor/lib/libactuator_dw9718s.so,system/vendor/lib/libactuator_dw9718s.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libactuator_dw9718s_2gong.so,system/vendor/lib/libactuator_dw9718s_2gong.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libactuator_dw9718s_2gong_camcorder.so,system/vendor/lib/libactuator_dw9718s_2gong_camcorder.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libactuator_dw9718s_2gong_camera.so,system/vendor/lib/libactuator_dw9718s_2gong_camera.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libactuator_dw9718s_camcorder.so,system/vendor/lib/libactuator_dw9718s_camcorder.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libactuator_dw9718s_camera.so,system/vendor/lib/libactuator_dw9718s_camera.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_gc2355_8916_common.so,system/vendor/lib/libchromatix_gc2355_8916_common.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_gc2355_8916_default_video.so,system/vendor/lib/libchromatix_gc2355_8916_default_video.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_gc2355_8916_preview.so,system/vendor/lib/libchromatix_gc2355_8916_preview.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_2gong_common.so,system/vendor/lib/libchromatix_imx219_2gong_common.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_2gong_default_video.so,system/vendor/lib/libchromatix_imx219_2gong_default_video.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_2gong_liveshot.so,system/vendor/lib/libchromatix_imx219_2gong_liveshot.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_2gong_preview.so,system/vendor/lib/libchromatix_imx219_2gong_preview.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_2gong_snapshot.so,system/vendor/lib/libchromatix_imx219_2gong_snapshot.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_q8n13a_common.so,system/vendor/lib/libchromatix_imx219_q8n13a_common.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_q8n13a_default_video.so,system/vendor/lib/libchromatix_imx219_q8n13a_default_video.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_q8n13a_liveshot.so,system/vendor/lib/libchromatix_imx219_q8n13a_liveshot.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_q8n13a_preview.so,system/vendor/lib/libchromatix_imx219_q8n13a_preview.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libchromatix_imx219_q8n13a_snapshot.so,system/vendor/lib/libchromatix_imx219_q8n13a_snapshot.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_sony_imx219_eeprom.so,system/vendor/lib/libmmcamera_sony_imx219_eeprom.so,MISSING,,,camera,False
+proprietary-files-qc.txt,etc/firmware/cpp_firmware_v1_1_1.fw,system/etc/firmware/cpp_firmware_v1_1_1.fw,MISSING,,,camera,False
+proprietary-files-qc.txt,etc/firmware/cpp_firmware_v1_1_6.fw,system/etc/firmware/cpp_firmware_v1_1_6.fw,MISSING,,,camera,False
+proprietary-files-qc.txt,etc/firmware/cpp_firmware_v1_2_0.fw,system/etc/firmware/cpp_firmware_v1_2_0.fw,MISSING,,,camera,False
+proprietary-files-qc.txt,etc/firmware/cpp_firmware_v1_4_0.fw,system/etc/firmware/cpp_firmware_v1_4_0.fw,VENDOR-DIFF-PATH,vendor/firmware/cpp_firmware_v1_4_0.fw,,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_gc2355_8916.so,system/vendor/lib/libmmcamera_gc2355_8916.so,MISSING,,,camera,False
+proprietary-files-qc.txt,vendor/lib/libmmcamera_imx219_q8n13a.so,system/vendor/lib/libmmcamera_imx219_q8n13a.so,MISSING,,,camera,False
+proprietary-files-qc.txt,bin/adsprpcd,system/vendor/bin/adsprpcd,VENDOR-DIFF-PATH,vendor/bin/adsprpcd,,dsp,False
+proprietary-files-qc.txt,vendor/lib64/libadsprpc.so,system/vendor/lib64/libadsprpc.so,VENDOR-DIFF-PATH,vendor/lib/libadsprpc.so,ELF32 / ARM,dsp,False
+proprietary-files-qc.txt,vendor/lib/libadsprpc.so,system/vendor/lib/libadsprpc.so,VENDOR-COPY,vendor/lib/libadsprpc.so,ELF32 / ARM,dsp,False
+proprietary-files-qc.txt,vendor/lib/libfastcvopt.so,system/vendor/lib/libfastcvopt.so,VENDOR-COPY,vendor/lib/libfastcvopt.so,ELF32 / ARM,dsp,False
+proprietary-files-qc.txt,vendor/lib64/libacdb-fts.so,system/vendor/lib64/libacdb-fts.so,VENDOR-DIFF-PATH,vendor/lib/libacdb-fts.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib64/libacdbloader.so,system/vendor/lib64/libacdbloader.so,VENDOR-DIFF-PATH,vendor/lib/libacdbloader.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib64/libacdbrtac.so,system/vendor/lib64/libacdbrtac.so,VENDOR-DIFF-PATH,vendor/lib/libacdbrtac.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib64/libadiertac.so,system/vendor/lib64/libadiertac.so,VENDOR-DIFF-PATH,vendor/lib/libadiertac.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib64/libaudcal.so,system/vendor/lib64/libaudcal.so,VENDOR-DIFF-PATH,vendor/lib/libaudcal.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib64/libFlacSwDec.so,system/vendor/lib64/libFlacSwDec.so,VENDOR-DIFF-PATH,vendor/lib/libFlacSwDec.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/libacdb-fts.so,system/vendor/lib/libacdb-fts.so,VENDOR-COPY,vendor/lib/libacdb-fts.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/libacdbloader.so,system/vendor/lib/libacdbloader.so,VENDOR-COPY,vendor/lib/libacdbloader.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/libacdbrtac.so,system/vendor/lib/libacdbrtac.so,VENDOR-COPY,vendor/lib/libacdbrtac.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/libadiertac.so,system/vendor/lib/libadiertac.so,VENDOR-COPY,vendor/lib/libadiertac.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/libaudcal.so,system/vendor/lib/libaudcal.so,VENDOR-COPY,vendor/lib/libaudcal.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/libFlacSwDec.so,system/vendor/lib/libFlacSwDec.so,VENDOR-COPY,vendor/lib/libFlacSwDec.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/soundfx/libqcbassboost.so,system/vendor/lib/soundfx/libqcbassboost.so,VENDOR-COPY,vendor/lib/soundfx/libqcbassboost.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/soundfx/libqcreverb.so,system/vendor/lib/soundfx/libqcreverb.so,VENDOR-COPY,vendor/lib/soundfx/libqcreverb.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,vendor/lib/soundfx/libqcvirt.so,system/vendor/lib/soundfx/libqcvirt.so,VENDOR-COPY,vendor/lib/soundfx/libqcvirt.so,ELF32 / ARM,audio-dsp,False
+proprietary-files-qc.txt,bin/btnvtool,system/vendor/bin/btnvtool,MISSING,,,bluetooth-wlan,False
+proprietary-files-qc.txt,bin/hci_qcomm_init,system/vendor/bin/hci_qcomm_init,MISSING,,,bluetooth-wlan,False
+proprietary-files-qc.txt,vendor/lib64/libbtnv.so,system/vendor/lib64/libbtnv.so,VENDOR-DIFF-PATH,vendor/lib/libbtnv.so,ELF32 / ARM,bluetooth-wlan,False
+proprietary-files-qc.txt,bin/qseecomd,system/vendor/bin/qseecomd,VENDOR-DIFF-PATH,vendor/bin/qseecomd,,security-drm,False
+proprietary-files-qc.txt,vendor/lib64/libdrmfs.so,system/vendor/lib64/libdrmfs.so,VENDOR-DIFF-PATH,vendor/lib/libdrmfs.so,ELF32 / ARM,security-drm,False
+proprietary-files-qc.txt,vendor/lib64/libdrmtime.so,system/vendor/lib64/libdrmtime.so,VENDOR-DIFF-PATH,vendor/lib/libdrmtime.so,ELF32 / ARM,security-drm,False
+proprietary-files-qc.txt,vendor/lib64/libQSEEComAPI.so,system/vendor/lib64/libQSEEComAPI.so,VENDOR-DIFF-PATH,vendor/lib/libQSEEComAPI.so,ELF32 / ARM,security-drm,False
+proprietary-files-qc.txt,vendor/lib64/librpmb.so,system/vendor/lib64/librpmb.so,VENDOR-DIFF-PATH,vendor/lib/librpmb.so,ELF32 / ARM,security-drm,False
+proprietary-files-qc.txt,vendor/lib64/libssd.so,system/vendor/lib64/libssd.so,VENDOR-DIFF-PATH,vendor/lib/libssd.so,ELF32 / ARM,security-drm,False
+proprietary-files-qc.txt,lib/libOmxVdecHevc.so,system/lib/libOmxVdecHevc.so,MISSING,,,media-codec,False
+proprietary-files-qc.txt,vendor/lib/libHevcSwDecoder.so,system/vendor/lib/libHevcSwDecoder.so,MISSING,,,media-codec,False
+proprietary-files-qc.txt,vendor/lib/libI420colorconvert.so,system/vendor/lib/libI420colorconvert.so,VENDOR-COPY,vendor/lib/libI420colorconvert.so,ELF32 / ARM,media-codec,False
+proprietary-files-qc.txt,vendor/lib/libmmosal.so,system/vendor/lib/libmmosal.so,VENDOR-DIFF-PATH,lib/libmmosal.so,ELF32 / ARM,media-codec,False
+proprietary-files-qc.txt,vendor/lib/libmm-color-convertor.so,system/vendor/lib/libmm-color-convertor.so,VENDOR-COPY,vendor/lib/libmm-color-convertor.so,ELF32 / ARM,media-codec,False
+proprietary-files-qc.txt,vendor/lib/libOmxAacDec.so,system/vendor/lib/libOmxAacDec.so,VENDOR-COPY,vendor/lib/libOmxAacDec.so,ELF32 / ARM,media-codec,False
+proprietary-files-qc.txt,vendor/lib/libOmxEvrcDec.so,system/vendor/lib/libOmxEvrcDec.so,VENDOR-COPY,vendor/lib/libOmxEvrcDec.so,ELF32 / ARM,media-codec,False
+proprietary-files-qc.txt,vendor/lib/libOmxQcelp13Dec.so,system/vendor/lib/libOmxQcelp13Dec.so,VENDOR-COPY,vendor/lib/libOmxQcelp13Dec.so,ELF32 / ARM,media-codec,False
+proprietary-files-qc.txt,lib64/libloc_api_v02.so,system/lib64/libloc_api_v02.so,VENDOR-DIFF-PATH,vendor/lib/libloc_api_v02.so,ELF32 / ARM,gps,True
+proprietary-files-qc.txt,lib/libloc_api_v02.so,system/lib/libloc_api_v02.so,VENDOR-DIFF-PATH,vendor/lib/libloc_api_v02.so,ELF32 / ARM,gps,True
+proprietary-files-qc.txt,vendor/lib64/hw/flp.default.so,system/vendor/lib64/hw/flp.default.so,VENDOR-DIFF-PATH,vendor/lib/hw/flp.default.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib64/libflp.so,system/vendor/lib64/libflp.so,VENDOR-DIFF-PATH,vendor/lib/libflp.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib64/libgeofence.so,system/vendor/lib64/libgeofence.so,VENDOR-DIFF-PATH,vendor/lib/libgeofence.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib64/libizat_core.so,system/vendor/lib64/libizat_core.so,VENDOR-DIFF-PATH,vendor/lib/libizat_core.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib64/liblbs_core.so,system/vendor/lib64/liblbs_core.so,VENDOR-DIFF-PATH,vendor/lib/liblbs_core.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib/hw/flp.default.so,system/vendor/lib/hw/flp.default.so,VENDOR-COPY,vendor/lib/hw/flp.default.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib/libflp.so,system/vendor/lib/libflp.so,VENDOR-COPY,vendor/lib/libflp.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib/libgeofence.so,system/vendor/lib/libgeofence.so,VENDOR-COPY,vendor/lib/libgeofence.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib/libizat_core.so,system/vendor/lib/libizat_core.so,VENDOR-COPY,vendor/lib/libizat_core.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib/liblbs_core.so,system/vendor/lib/liblbs_core.so,VENDOR-COPY,vendor/lib/liblbs_core.so,ELF32 / ARM,gps,False
+proprietary-files-qc.txt,vendor/lib64/egl/eglsubAndroid.so,system/vendor/lib64/egl/eglsubAndroid.so,VENDOR-DIFF-PATH,vendor/lib/egl/eglsubAndroid.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/eglSubDriverAndroid.so,system/vendor/lib64/egl/eglSubDriverAndroid.so,VENDOR-DIFF-PATH,vendor/lib/egl/eglSubDriverAndroid.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libEGL_adreno.so,system/vendor/lib64/egl/libEGL_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libEGL_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libESXEGL_adreno.so,system/vendor/lib64/egl/libESXEGL_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libESXEGL_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libESXGLESv1_CM_adreno.so,system/vendor/lib64/egl/libESXGLESv1_CM_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libESXGLESv1_CM_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libESXGLESv2_adreno.so,system/vendor/lib64/egl/libESXGLESv2_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libESXGLESv2_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libGLESv1_CM_adreno.so,system/vendor/lib64/egl/libGLESv1_CM_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libGLESv1_CM_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libGLESv2_adreno.so,system/vendor/lib64/egl/libGLESv2_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libGLESv2_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libq3dtools_adreno.so,system/vendor/lib64/egl/libq3dtools_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libq3dtools_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libQTapGLES.so,system/vendor/lib64/egl/libQTapGLES.so,VENDOR-DIFF-PATH,vendor/lib/egl/libQTapGLES.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libRBEGL_adreno.so,system/vendor/lib64/egl/libRBEGL_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libRBEGL_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libRBGLESv1_CM_adreno.so,system/vendor/lib64/egl/libRBGLESv1_CM_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libRBGLESv1_CM_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/egl/libRBGLESv2_adreno.so,system/vendor/lib64/egl/libRBGLESv2_adreno.so,VENDOR-DIFF-PATH,vendor/lib/egl/libRBGLESv2_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libadreno_utils.so,system/vendor/lib64/libadreno_utils.so,VENDOR-DIFF-PATH,vendor/lib/libadreno_utils.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libC2D2.so,system/vendor/lib64/libC2D2.so,VENDOR-DIFF-PATH,vendor/lib/libC2D2.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libc2d30-a3xx.so,system/vendor/lib64/libc2d30-a3xx.so,VENDOR-DIFF-PATH,vendor/lib/libc2d30-a3xx.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libc2d30-a4xx.so,system/vendor/lib64/libc2d30-a4xx.so,VENDOR-DIFF-PATH,vendor/lib/libc2d30-a4xx.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libCB.so,system/vendor/lib64/libCB.so,VENDOR-DIFF-PATH,vendor/lib/libCB.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libgsl.so,system/vendor/lib64/libgsl.so,VENDOR-DIFF-PATH,vendor/lib/libgsl.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libllvm-glnext.so,system/vendor/lib64/libllvm-glnext.so,VENDOR-DIFF-PATH,vendor/lib/libllvm-glnext.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libllvm-qcom.so,system/vendor/lib64/libllvm-qcom.so,VENDOR-DIFF-PATH,vendor/lib/libllvm-qcom.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libOpenCL.so,system/vendor/lib64/libOpenCL.so,VENDOR-DIFF-PATH,vendor/lib/libOpenCL.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/librs_adreno_sha1.so,system/vendor/lib64/librs_adreno_sha1.so,VENDOR-DIFF-PATH,vendor/lib/librs_adreno_sha1.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/librs_adreno.so,system/vendor/lib64/librs_adreno.so,VENDOR-DIFF-PATH,vendor/lib/librs_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libRSDriver_adreno.so,system/vendor/lib64/libRSDriver_adreno.so,VENDOR-DIFF-PATH,vendor/lib/libRSDriver_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libsc-a3xx.so,system/vendor/lib64/libsc-a3xx.so,VENDOR-DIFF-PATH,vendor/lib/libsc-a3xx.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib64/libscale.so,system/vendor/lib64/libscale.so,VENDOR-DIFF-PATH,vendor/lib/libscale.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/eglsubAndroid.so,system/vendor/lib/egl/eglsubAndroid.so,VENDOR-COPY,vendor/lib/egl/eglsubAndroid.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/eglSubDriverAndroid.so,system/vendor/lib/egl/eglSubDriverAndroid.so,VENDOR-COPY,vendor/lib/egl/eglSubDriverAndroid.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libEGL_adreno.so,system/vendor/lib/egl/libEGL_adreno.so,VENDOR-COPY,vendor/lib/egl/libEGL_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libESXEGL_adreno.so,system/vendor/lib/egl/libESXEGL_adreno.so,VENDOR-COPY,vendor/lib/egl/libESXEGL_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libESXGLESv1_CM_adreno.so,system/vendor/lib/egl/libESXGLESv1_CM_adreno.so,VENDOR-COPY,vendor/lib/egl/libESXGLESv1_CM_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libESXGLESv2_adreno.so,system/vendor/lib/egl/libESXGLESv2_adreno.so,VENDOR-COPY,vendor/lib/egl/libESXGLESv2_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libGLESv1_CM_adreno.so,system/vendor/lib/egl/libGLESv1_CM_adreno.so,VENDOR-COPY,vendor/lib/egl/libGLESv1_CM_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libGLESv2_adreno.so,system/vendor/lib/egl/libGLESv2_adreno.so,VENDOR-COPY,vendor/lib/egl/libGLESv2_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libq3dtools_adreno.so,system/vendor/lib/egl/libq3dtools_adreno.so,VENDOR-COPY,vendor/lib/egl/libq3dtools_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libQTapGLES.so,system/vendor/lib/egl/libQTapGLES.so,VENDOR-COPY,vendor/lib/egl/libQTapGLES.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libRBEGL_adreno.so,system/vendor/lib/egl/libRBEGL_adreno.so,VENDOR-COPY,vendor/lib/egl/libRBEGL_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libRBGLESv1_CM_adreno.so,system/vendor/lib/egl/libRBGLESv1_CM_adreno.so,VENDOR-COPY,vendor/lib/egl/libRBGLESv1_CM_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/egl/libRBGLESv2_adreno.so,system/vendor/lib/egl/libRBGLESv2_adreno.so,VENDOR-COPY,vendor/lib/egl/libRBGLESv2_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libadreno_utils.so,system/vendor/lib/libadreno_utils.so,VENDOR-COPY,vendor/lib/libadreno_utils.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libC2D2.so,system/vendor/lib/libC2D2.so,VENDOR-COPY,vendor/lib/libC2D2.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libc2d30-a3xx.so,system/vendor/lib/libc2d30-a3xx.so,VENDOR-COPY,vendor/lib/libc2d30-a3xx.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libc2d30-a4xx.so,system/vendor/lib/libc2d30-a4xx.so,VENDOR-COPY,vendor/lib/libc2d30-a4xx.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libCB.so,system/vendor/lib/libCB.so,VENDOR-COPY,vendor/lib/libCB.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libgsl.so,system/vendor/lib/libgsl.so,VENDOR-COPY,vendor/lib/libgsl.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libllvm-glnext.so,system/vendor/lib/libllvm-glnext.so,VENDOR-COPY,vendor/lib/libllvm-glnext.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libllvm-qcom.so,system/vendor/lib/libllvm-qcom.so,VENDOR-COPY,vendor/lib/libllvm-qcom.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libOpenCL.so,system/vendor/lib/libOpenCL.so,VENDOR-COPY,vendor/lib/libOpenCL.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/librs_adreno_sha1.so,system/vendor/lib/librs_adreno_sha1.so,VENDOR-COPY,vendor/lib/librs_adreno_sha1.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/librs_adreno.so,system/vendor/lib/librs_adreno.so,VENDOR-COPY,vendor/lib/librs_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libRSDriver_adreno.so,system/vendor/lib/libRSDriver_adreno.so,VENDOR-COPY,vendor/lib/libRSDriver_adreno.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libsc-a3xx.so,system/vendor/lib/libsc-a3xx.so,VENDOR-COPY,vendor/lib/libsc-a3xx.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,vendor/lib/libscale.so,system/vendor/lib/libscale.so,VENDOR-COPY,vendor/lib/libscale.so,ELF32 / ARM,graphics,False
+proprietary-files-qc.txt,etc/firmware/a300_pfp.fw,system/etc/firmware/a300_pfp.fw,VENDOR-DIFF-PATH,vendor/firmware/a300_pfp.fw,,display-postproc,False
+proprietary-files-qc.txt,etc/firmware/a300_pm4.fw,system/etc/firmware/a300_pm4.fw,VENDOR-DIFF-PATH,vendor/firmware/a300_pm4.fw,,display-postproc,False
+proprietary-files-qc.txt,bin/irsc_util,system/vendor/bin/irsc_util,VENDOR-DIFF-PATH,vendor/bin/irsc_util,,other,False
+proprietary-files-qc.txt,vendor/lib64/libdiag.so,system/vendor/lib64/libdiag.so,VENDOR-DIFF-PATH,vendor/lib/libdiag.so,ELF32 / ARM,other,False
+proprietary-files-qc.txt,vendor/lib64/libdsi_netctrl.so,system/vendor/lib64/libdsi_netctrl.so,VENDOR-DIFF-PATH,vendor/lib/libdsi_netctrl.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libdsutils.so,system/vendor/lib64/libdsutils.so,VENDOR-DIFF-PATH,vendor/lib/libdsutils.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libidl.so,system/vendor/lib64/libidl.so,VENDOR-DIFF-PATH,vendor/lib/libidl.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqcci_legacy.so,system/vendor/lib64/libqcci_legacy.so,VENDOR-DIFF-PATH,vendor/lib/libqcci_legacy.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqdi.so,system/vendor/lib64/libqdi.so,VENDOR-DIFF-PATH,vendor/lib/libqdi.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqdp.so,system/vendor/lib64/libqdp.so,VENDOR-DIFF-PATH,vendor/lib/libqdp.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqmi_cci.so,system/vendor/lib64/libqmi_cci.so,VENDOR-DIFF-PATH,vendor/lib/libqmi_cci.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqmi_client_helper.so,system/vendor/lib64/libqmi_client_helper.so,VENDOR-DIFF-PATH,vendor/lib/libqmi_client_helper.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqmi_client_qmux.so,system/vendor/lib64/libqmi_client_qmux.so,VENDOR-DIFF-PATH,vendor/lib/libqmi_client_qmux.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqmi_common_so.so,system/vendor/lib64/libqmi_common_so.so,VENDOR-DIFF-PATH,vendor/lib/libqmi_common_so.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqmi_csi.so,system/vendor/lib64/libqmi_csi.so,VENDOR-DIFF-PATH,vendor/lib/libqmi_csi.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqmi_encdec.so,system/vendor/lib64/libqmi_encdec.so,VENDOR-DIFF-PATH,vendor/lib/libqmi_encdec.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqmiservices.so,system/vendor/lib64/libqmiservices.so,VENDOR-DIFF-PATH,vendor/lib/libqmiservices.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libqmi.so,system/vendor/lib64/libqmi.so,VENDOR-DIFF-PATH,vendor/lib/libqmi.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libsmemlog.so,system/vendor/lib64/libsmemlog.so,VENDOR-DIFF-PATH,vendor/lib/libsmemlog.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libdiag.so,system/vendor/lib/libdiag.so,VENDOR-COPY,vendor/lib/libdiag.so,ELF32 / ARM,other,False
+proprietary-files-qc.txt,vendor/lib/libdsi_netctrl.so,system/vendor/lib/libdsi_netctrl.so,VENDOR-COPY,vendor/lib/libdsi_netctrl.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libdsutils.so,system/vendor/lib/libdsutils.so,VENDOR-COPY,vendor/lib/libdsutils.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libidl.so,system/vendor/lib/libidl.so,VENDOR-COPY,vendor/lib/libidl.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqcci_legacy.so,system/vendor/lib/libqcci_legacy.so,VENDOR-COPY,vendor/lib/libqcci_legacy.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqdi.so,system/vendor/lib/libqdi.so,VENDOR-COPY,vendor/lib/libqdi.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqdp.so,system/vendor/lib/libqdp.so,VENDOR-COPY,vendor/lib/libqdp.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqmi_cci.so,system/vendor/lib/libqmi_cci.so,VENDOR-COPY,vendor/lib/libqmi_cci.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqmi_client_helper.so,system/vendor/lib/libqmi_client_helper.so,VENDOR-COPY,vendor/lib/libqmi_client_helper.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqmi_client_qmux.so,system/vendor/lib/libqmi_client_qmux.so,VENDOR-COPY,vendor/lib/libqmi_client_qmux.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqmi_common_so.so,system/vendor/lib/libqmi_common_so.so,VENDOR-COPY,vendor/lib/libqmi_common_so.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqmi_csi.so,system/vendor/lib/libqmi_csi.so,VENDOR-COPY,vendor/lib/libqmi_csi.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqmi_encdec.so,system/vendor/lib/libqmi_encdec.so,VENDOR-COPY,vendor/lib/libqmi_encdec.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqmiservices.so,system/vendor/lib/libqmiservices.so,VENDOR-COPY,vendor/lib/libqmiservices.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libqmi.so,system/vendor/lib/libqmi.so,VENDOR-COPY,vendor/lib/libqmi.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libsmemlog.so,system/vendor/lib/libsmemlog.so,VENDOR-COPY,vendor/lib/libsmemlog.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,app/shutdownlistener/shutdownlistener.apk,system/app/shutdownlistener/shutdownlistener.apk,VENDOR-DIFF-PATH,vendor/app/shutdownlistener/shutdownlistener.apk,,radio-modem,True
+proprietary-files-qc.txt,bin/netmgrd,system/vendor/bin/netmgrd,VENDOR-DIFF-PATH,vendor/bin/netmgrd,,radio-modem,False
+proprietary-files-qc.txt,bin/qmuxd,system/vendor/bin/qmuxd,VENDOR-DIFF-PATH,vendor/bin/qmuxd,,radio-modem,False
+proprietary-files-qc.txt,bin/radish,system/vendor/bin/radish,VENDOR-DIFF-PATH,vendor/bin/radish,,radio-modem,False
+proprietary-files-qc.txt,bin/rmt_storage,system/vendor/bin/rmt_storage,VENDOR-DIFF-PATH,vendor/bin/rmt_storage,,other,False
+proprietary-files-qc.txt,etc/permissions/qcnvitems.xml,system/etc/permissions/qcnvitems.xml,VENDOR-DIFF-PATH,vendor/etc/permissions/qcnvitems.xml,,radio-modem,False
+proprietary-files-qc.txt,etc/permissions/qcrilhook.xml,system/etc/permissions/qcrilhook.xml,VENDOR-DIFF-PATH,vendor/etc/permissions/qcrilhook.xml,,radio-modem,False
+proprietary-files-qc.txt,framework/qcnvitems.jar,system/framework/qcnvitems.jar,VENDOR-DIFF-PATH,vendor/framework/qcnvitems.jar,,radio-modem,True
+proprietary-files-qc.txt,framework/qcrilhook.jar,system/framework/qcrilhook.jar,VENDOR-DIFF-PATH,vendor/framework/qcrilhook.jar,,radio-modem,True
+proprietary-files-qc.txt,priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk,system/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk,VENDOR-FILE-NO-COPY,priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk,,radio-modem,True
+proprietary-files-qc.txt,vendor/lib64/libcneapiclient.so,system/vendor/lib64/libcneapiclient.so,VENDOR-DIFF-PATH,vendor/lib/libcneapiclient.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libconfigdb.so,system/vendor/lib64/libconfigdb.so,VENDOR-DIFF-PATH,vendor/lib/libconfigdb.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/liblqe.so,system/vendor/lib64/liblqe.so,VENDOR-DIFF-PATH,vendor/lib/liblqe.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libmdmdetect.so,system/vendor/lib64/libmdmdetect.so,VENDOR-DIFF-PATH,vendor/lib/libmdmdetect.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libnetmgr.so,system/vendor/lib64/libnetmgr.so,VENDOR-DIFF-PATH,vendor/lib/libnetmgr.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libperipheral_client.so,system/vendor/lib64/libperipheral_client.so,VENDOR-DIFF-PATH,vendor/lib/libperipheral_client.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libril-qc-qmi-1.so,system/vendor/lib64/libril-qc-qmi-1.so,VENDOR-DIFF-PATH,vendor/lib/libril-qc-qmi-1.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libril-qc-radioconfig.so,system/vendor/lib64/libril-qc-radioconfig.so,VENDOR-DIFF-PATH,vendor/lib/libril-qc-radioconfig.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libril-qcril-hook-oem.so,system/vendor/lib64/libril-qcril-hook-oem.so,VENDOR-DIFF-PATH,vendor/lib/libril-qcril-hook-oem.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libsystem_health_mon.so,system/vendor/lib64/libsystem_health_mon.so,VENDOR-DIFF-PATH,vendor/lib/libsystem_health_mon.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libxml.so,system/vendor/lib64/libxml.so,VENDOR-DIFF-PATH,vendor/lib/libxml.so,ELF32 / ARM,other,False
+proprietary-files-qc.txt,vendor/lib/libmdmdetect.so,system/vendor/lib/libmdmdetect.so,VENDOR-COPY,vendor/lib/libmdmdetect.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/bin/perfd,system/vendor/bin/perfd,MISSING,,,perf-thermal,False
+proprietary-files-qc.txt,vendor/lib64/libqti-perfd-client.so,system/vendor/lib64/libqti-perfd-client.so,VENDOR-DIFF-PATH,vendor/lib/libqti-perfd-client.so,ELF32 / ARM,perf-thermal,False
+proprietary-files-qc.txt,vendor/lib/libqti-perfd-client.so,system/vendor/lib/libqti-perfd-client.so,VENDOR-COPY,vendor/lib/libqti-perfd-client.so,ELF32 / ARM,perf-thermal,False
+proprietary-files-qc.txt,vendor/bin/thermal-engine,system/vendor/bin/thermal-engine,VENDOR-COPY,vendor/bin/thermal-engine,,perf-thermal,False
+proprietary-files-qc.txt,vendor/lib64/libthermalclient.so,system/vendor/lib64/libthermalclient.so,VENDOR-DIFF-PATH,vendor/lib/libthermalclient.so,ELF32 / ARM,perf-thermal,False
+proprietary-files-qc.txt,vendor/lib64/libthermalioctl.so,system/vendor/lib64/libthermalioctl.so,VENDOR-DIFF-PATH,vendor/lib/libthermalioctl.so,ELF32 / ARM,perf-thermal,False
+proprietary-files-qc.txt,vendor/lib/libthermalclient.so,system/vendor/lib/libthermalclient.so,VENDOR-COPY,vendor/lib/libthermalclient.so,ELF32 / ARM,perf-thermal,False
+proprietary-files-qc.txt,app/TimeService/TimeService.apk,system/app/TimeService/TimeService.apk,VENDOR-DIFF-PATH,vendor/app/TimeService/TimeService.apk,,radio-modem,True
+proprietary-files-qc.txt,bin/time_daemon,system/vendor/bin/time_daemon,VENDOR-DIFF-PATH,vendor/bin/time_daemon,,radio-modem,False
+proprietary-files-qc.txt,vendor/lib64/libtime_genoff.so,system/vendor/lib64/libtime_genoff.so,VENDOR-DIFF-PATH,vendor/lib/libtime_genoff.so,ELF32 / ARM,radio-modem,True
+proprietary-files-qc.txt,vendor/lib64/libTimeService.so,system/vendor/lib64/libTimeService.so,VENDOR-DIFF-PATH,vendor/lib/libTimeService.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,vendor/lib/libtime_genoff.so,system/vendor/lib/libtime_genoff.so,VENDOR-FILE-NO-COPY,vendor/lib/libtime_genoff.so,ELF32 / ARM,radio-modem,True
+proprietary-files-qc.txt,vendor/lib/libTimeService.so,system/vendor/lib/libTimeService.so,VENDOR-COPY,vendor/lib/libTimeService.so,ELF32 / ARM,radio-modem,False
+proprietary-files-qc.txt,bin/mm-pp-daemon,system/vendor/bin/mm-pp-daemon,VENDOR-DIFF-PATH,vendor/bin/mm-pp-daemon,,display-postproc,False
+proprietary-files-qc.txt,vendor/lib64/libdisp-aba.so,system/vendor/lib64/libdisp-aba.so,VENDOR-DIFF-PATH,vendor/lib/libdisp-aba.so,ELF32 / ARM,display-postproc,False
+proprietary-files-qc.txt,vendor/lib64/libmm-abl.so,system/vendor/lib64/libmm-abl.so,VENDOR-DIFF-PATH,vendor/lib/libmm-abl.so,ELF32 / ARM,display-postproc,False
+proprietary-files-qc.txt,vendor/lib64/libmm-abl-oem.so,system/vendor/lib64/libmm-abl-oem.so,VENDOR-DIFF-PATH,vendor/lib/libmm-abl-oem.so,ELF32 / ARM,display-postproc,False
+proprietary-files-qc.txt,vendor/lib64/libmm-disp-apis.so,system/vendor/lib64/libmm-disp-apis.so,VENDOR-DIFF-PATH,vendor/lib/libmm-disp-apis.so,ELF32 / ARM,display-postproc,False
+proprietary-files-qc.txt,vendor/lib64/libmm-qdcm.so,system/vendor/lib64/libmm-qdcm.so,VENDOR-DIFF-PATH,vendor/lib/libmm-qdcm.so,ELF32 / ARM,media-codec,False
+proprietary-files-qc.txt,bin/vm_bms,system/vendor/bin/vm_bms,VENDOR-DIFF-PATH,vendor/bin/vm_bms,,power,False
+proprietary-files-qc.txt,vendor/lib/libwvdrm_L3.so,system/vendor/lib/libwvdrm_L3.so,MISSING,,,security-drm,False
+proprietary-files-qc.txt,vendor/lib/libWVStreamControlAPI_L3.so,system/vendor/lib/libWVStreamControlAPI_L3.so,MISSING,,,security-drm,False
+proprietary-files-qc.txt,vendor/lib/mediadrm/libwvdrmengine.so,system/vendor/lib/mediadrm/libwvdrmengine.so,VENDOR-COPY,vendor/lib/mediadrm/libwvdrmengine.so,ELF32 / ARM,security-drm,False
+proprietary-files-qc.txt,lib64/libwcnss_qmi.so,system/lib64/libwcnss_qmi.so,VENDOR-DIFF-PATH,vendor/lib/libwcnss_qmi.so,ELF32 / ARM,bluetooth-wlan,False
+proprietary-files-qc.txt,lib64/libwpa_qmi_eap_proxy.so,system/lib64/libwpa_qmi_eap_proxy.so,MISSING,,,bluetooth-wlan,True
+proprietary-files.txt,etc/firmware/venus.b00,system/etc/firmware/venus.b00,VENDOR-DIFF-PATH,vendor/firmware/venus.b00,,media-codec,False
+proprietary-files.txt,etc/firmware/venus.b01,system/etc/firmware/venus.b01,VENDOR-DIFF-PATH,vendor/firmware/venus.b01,,media-codec,False
+proprietary-files.txt,etc/firmware/venus.b02,system/etc/firmware/venus.b02,VENDOR-DIFF-PATH,vendor/firmware/venus.b02,,media-codec,False
+proprietary-files.txt,etc/firmware/venus.b03,system/etc/firmware/venus.b03,VENDOR-DIFF-PATH,vendor/firmware/venus.b03,,media-codec,False
+proprietary-files.txt,etc/firmware/venus.b04,system/etc/firmware/venus.b04,VENDOR-DIFF-PATH,vendor/firmware/venus.b04,,media-codec,False
+proprietary-files.txt,etc/firmware/venus.mbn,system/etc/firmware/venus.mbn,VENDOR-DIFF-PATH,vendor/firmware/venus.mbn,,media-codec,False
+proprietary-files.txt,etc/firmware/venus.mdt,system/etc/firmware/venus.mdt,VENDOR-DIFF-PATH,vendor/firmware/venus.mdt,,media-codec,False

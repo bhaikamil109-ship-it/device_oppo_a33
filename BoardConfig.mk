@@ -85,9 +85,11 @@ endif
 DISABLE_APEX_TEST_MODULE := true
 
 # Init
-# TARGET_INIT_VENDOR_LIB / TARGET_PLATFORM_DEVICE_BASE were removed from the
-# Android 10 build; libinit_msm8916 is still built and packaged for reference
-# but init no longer calls vendor init libraries on Q.
+# Android 10 init has no vendor init libraries: init.cpp/main.cpp never call
+# vendor_load_properties() (TARGET_INIT_VENDOR_LIB / TARGET_PLATFORM_DEVICE_BASE
+# had no build-system consumer). libinit_msm8916 remains in init/ as reference
+# source only; it is not packaged and its property work is replaced statically
+# in device.mk (see docs/audit/O1_MASTER_RECONCILIATION_AUDIT.md).
 
 # Security Patch Level
 VENDOR_SECURITY_PATCH := 2016-01-01
