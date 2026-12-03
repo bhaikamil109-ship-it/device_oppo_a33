@@ -157,10 +157,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
-# Bluetooth
-PRODUCT_PACKAGES += \
-    libbt-vendor \
-
+# Bluetooth: the blob HAL android.hardware.bluetooth@1.0-impl-qti.so comes from
+# the vendor tree; libbt-vendor has no source module and no blob entry, so it is
+# not packaged.
 PRODUCT_COPY_FILES += \
     prebuilts/vndk/v28/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libbase.so:$(TARGET_COPY_OUT_VENDOR)/lib/libbase-v28.so
 
@@ -229,14 +228,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.bluetooth.sap=true \
     ro.qualcomm.bt.hci_transport=smd
 
-# Keymaster HAL
+# Keymaster HAL (soft-keymaster fallback in the 3.0 service is used; the
+# keystore.msm8916 blob has no provider in the declared dependency set)
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
-
-# Keystore
-PRODUCT_PACKAGES += \
-    keystore.msm8916
 
 PRODUCT_PACKAGES += InProcessNetworkStack
 PRODUCT_DISABLE_SCUDO := true
@@ -260,6 +256,12 @@ PRODUCT_PACKAGES += \
     init.qcom.usb.rc \
     init.recovery.qcom.rc \
     ueventd.qcom.rc
+
+# Android 10 first-stage init can only read fstab.{hardware} from the ramdisk
+# (no device-tree fstab; /vendor is not mounted yet). Copy the fstab into the
+# boot ramdisk so /system can be first-stage mounted on this non-SAR device.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
 
 # For config.fs
 PRODUCT_PACKAGES += \
@@ -363,8 +365,6 @@ PRODUCT_PACKAGES += \
 
 # RIL
 PRODUCT_PACKAGES += \
-    libcnefeatureconfig \
-    librmnetctl \
     libxml2
 
 # Baseband Fix
@@ -488,9 +488,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy
 
-# Sensors
+# Sensors (the ISensors passthrough HAL still needs its service binary to
+# register with hwservicemanager)
 PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0-impl \
+    android.hardware.sensors@1.0-service \
     accelcal \
     AccCalibration \
     sensord \
