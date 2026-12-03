@@ -143,6 +143,58 @@ class SourceContracts(unittest.TestCase):
         self.assertEqual(read("configs/sensors/_hals.conf").strip(), "sensors.msm8916.so")
         self.assertIn("LOCAL_MODULE := sensors.$(TARGET_BOARD_PLATFORM)", read("sensors/Android.mk"))
 
+    def test_fstab_first_stage_mount_contract(self):
+        # Android 10 first-stage init mounts /system only from entries with the
+        # first_stage_mount flag read from the boot ramdisk (no DT fstab on this
+        # device, /vendor is not mounted yet at that point).
+        fstab = read("rootdir/etc/fstab.qcom")
+        self.assertRegex(fstab, r"(?m)^/dev/block/bootdevice/by-name/system\s+/system\s+ext4\s+\S+\s+wait,first_stage_mount$")
+        self.assertNotRegex(fstab, r"(?m)^/dev/block/bootdevice/by-name/system\s+/system\s+ext4\s+\S+\s+wait,recoveryonly$")
+        self.assertIn(
+            "$(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom",
+            read("device.mk"),
+        )
+
+    def test_kernel_dtb_contract(self):
+        # LineageOS 17.1 (Android 10) has no BOARD_KERNEL_SEPARATED_DT or
+        # dtbTool support; the DTB must be appended to the kernel image.
+        board = read("BoardConfig.mk")
+        self.assertRegex(board, r"(?m)^BOARD_KERNEL_IMAGE_NAME\s*:=\s*Image\.gz-dtb$")
+        self.assertNotRegex(board, r"(?m)^BOARD_KERNEL_SEPARATED_DT\b")
+        self.assertNotRegex(board, r"(?m)^TARGET_CUSTOM_DTBTOOL\b")
+
+    def test_sensors_service_packaged(self):
+        self.assertIn("android.hardware.sensors@1.0-service", read("device.mk"))
+
+    def test_no_unprovidable_modules(self):
+        # These PRODUCT_PACKAGES entries have no source module in the platform
+        # and no blob entry in the declared vendor dependency set.
+        device_mk = read("device.mk")
+        for missing in ("libbt-vendor", "libcnefeatureconfig", "librmnetctl", "keystore.msm8916"):
+            self.assertNotRegex(device_mk, r"(?m)^\s+%s\s*\\?$" % re.escape(missing), missing)
+
+    def test_set_baseband_contract(self):
+        # /vendor/bin/sh does not exist on Android 10; init must exec the
+        # labeled script directly so it transitions to qti_init_shell.
+        init = read("rootdir/etc/init.qcom.rc")
+        self.assertIn("service set_baseband /system/vendor/bin/set_baseband.sh", init)
+        self.assertNotIn("/vendor/bin/sh", init)
+        self.assertIn("#!/system/bin/sh", read("rootdir/etc/set_baseband.sh"))
+        self.assertIn("/system/vendor/bin/set_baseband\\.sh", read("sepolicy/file_contexts"))
+        self.assertIn("set_prop(qti_init_shell, radio_prop)", read("sepolicy/init_shell.te"))
+
+    def test_thermal_engine_service(self):
+        self.assertIn("service thermal-engine /system/vendor/bin/thermal-engine", read("rootdir/etc/init.qcom.rc"))
+
+    def test_dead_boardconfig_vars_removed(self):
+        board = read("BoardConfig.mk")
+        for dead in ("TARGET_INIT_VENDOR_LIB", "TARGET_PLATFORM_DEVICE_BASE", "DEVICE_MATRIX_FILE"):
+            self.assertNotRegex(board, r"(?m)^%s\s*[:?+]?=" % re.escape(dead), dead)
+
+    def test_ueventd_no_duplicate_entries(self):
+        entries = re.findall(r"(?m)^(/dev/\S+)\s", read("rootdir/etc/ueventd.qcom.rc"))
+        self.assertEqual({e: n for e, n in collections.Counter(entries).items() if n > 1}, {})
+
 
 if __name__ == "__main__":
     unittest.main()
