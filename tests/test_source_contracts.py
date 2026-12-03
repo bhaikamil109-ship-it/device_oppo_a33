@@ -230,12 +230,20 @@ class SourceContracts(unittest.TestCase):
                            ("hardware/qcom/media", "LineageOS/android_hardware_qcom_media")):
             self.assertEqual(by_path[path]["revision"], "lineage-17.1-caf-msm8916", path)
             self.assertEqual(by_path[path]["repository"], repo, path)
-        # the full 12-module OMX set survives (all buildable on the caf branch)
+        # the OMX set survives (all buildable on the caf branch)
         mk = read("device.mk")
-        for module in ("libmm-omxcore", "libOmxCore", "libOmxVdec", "libOmxVdecHevc",
+        for module in ("libOmxCore", "libOmxVdec", "libOmxVdecHevc",
                        "libOmxSwVencHevc", "libOmxVenc", "libOmxVidcCommon",
                        "libstagefrighthw"):
             self.assertRegex(mk, r"(?m)^\s+%s\s*\\?\s*$" % re.escape(module), module)
+
+    def test_no_module_blob_install_collisions(self):
+        # The rvvishal vendor makefile copies these prebuilts into the same
+        # install paths the source modules would take; packaging both is a
+        # fatal duplicate-install build error (O1 full-project scan).
+        mk = re.sub(r"#.*$", "", read("device.mk"), flags=re.M)
+        for module in ("libmm-omxcore", "libwcnss_qmi"):
+            self.assertNotRegex(mk, r"(?m)^\s+%s\s*(\\|$)" % re.escape(module), module)
 
     def test_extra_lineage_dependency_repos(self):
         deps = json.loads(read("lineage.dependencies"))

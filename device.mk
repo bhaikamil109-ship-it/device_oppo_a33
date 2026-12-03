@@ -279,13 +279,13 @@ PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml
 
 # Media
-# All twelve OMX modules are provided by hardware/qcom/media at the
+# All OMX components are provided by hardware/qcom/media at the
 # lineage-17.1-caf-msm8916 branch (its root Android.mk includes
-# mm-video-v4l2 and libc2dcolorconvert for msm8916; mm-core builds both
-# libOmxCore and libmm-omxcore). Add the repo to lineage.dependencies with
-# that revision; see docs/audit/O1_MASTER_RECONCILIATION_AUDIT.md.
+# mm-video-v4l2 and libc2dcolorconvert for msm8916; mm-core also builds
+# libmm-omxcore, but the vendor tree ships that library as a blob and
+# packaging both breaks the build with a duplicate install error — so it
+# stays blob-provided). See docs/audit/O1_FULL_PROJECT_SCAN_2026-12-02.md.
 PRODUCT_PACKAGES += \
-    libmm-omxcore \
     libOmxAacEnc \
     libOmxAmrEnc \
     libOmxCore \
@@ -414,8 +414,10 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi@1.0-service
 
 # Wifi
+# libwcnss_qmi is NOT packaged here: the vendor tree ships it as a blob
+# (A33f-vendor.mk copy rule), and building the qcwcn module alongside it
+# causes a duplicate install error. wcnss_service has no blob and is built.
 PRODUCT_PACKAGES += \
-    libwcnss_qmi \
     wcnss_service
 
 PRODUCT_PACKAGES += \
