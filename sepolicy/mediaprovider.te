@@ -1,1 +1,1 @@
-allow mediaprovider sysfs:file read;
+# A33f next-validation: removed (Q mediaprovider sysfs neverallow)
