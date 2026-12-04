@@ -1,7 +1,7 @@
 # OPPO A33f — 768 MiB ZRAM / 1 GiB RAM profile
 
-Date: 2026-12-04  
-Target: OPPO A33f, owner-confirmed 1 GB RAM / 16 GB storage  
+Date: 2026-12-04
+Target: OPPO A33f, owner-confirmed 1 GB RAM / 16 GB storage
 Branch: `fix/a33f-zram-768mb-profile` (isolated from `oppo-a33f`)
 
 ## Corrections applied
