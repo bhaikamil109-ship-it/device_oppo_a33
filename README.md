@@ -25,6 +25,12 @@ Dependencies are declared in `lineage.dependencies`. The kernel is selected from
 `rvvishal/OPPO_A33f_VENDOR_LOS17.1:lineage-17.1`. These are source selections,
 **not independently verified A33f hardware provenance**.
 
+## Current memory profile
+
+The current remediation branch uses the owner-confirmed 1 GB Dalvik profile and
+768 MiB logical ZRAM capacity. This is source configuration only; it is not
+evidence of runtime stability. See [the 768 MiB memory-profile report](docs/ZRAM_768MB_PROFILE.md).
+
 ## Validation
 
 Host-only source regression checks (Python 3, GNU Make, Bash and find):
