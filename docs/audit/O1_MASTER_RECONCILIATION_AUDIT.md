@@ -101,7 +101,7 @@
 | | `dalvik.vm.heapmaxfree` | 8m | 8m | static `8m` |
 | | `ro.vendor.qti.sys.fw.bg_apps_limit` | 9 | **17** | static `17` |
 | `init_alarm_boot_properties()` | `ro.alarm_boot` (true if boot_reason==3 && /persist/alarm/powerOffAlarmSet==1, or ro.boot.alarmboot=true) | — | — | **dropped**: no consumer found |
-| `is2GB()` | `sysinfo().totalram > 1 GiB` | — | — | A33f is a 2 GB device → 2 GB branch chosen |
+| `is2GB()` | `sysinfo().totalram > 1 GiB` | — | — | ROUND-3 UPDATE: user-confirmed physical unit is 1 GB RAM/16 GB storage (A33f/Neo 7 variant) → **1 GB branch deployed** (D-O1-18) |
 
 ### 3.3 Consumer analysis (all searched device + vendor trees)
 - `ro.alarm_boot`: no `.rc`/`.mk`/`.xml` consumer in the device or vendor tree; the LineageOS
@@ -110,8 +110,8 @@
   is now a static prop (consumed by the QTI framework if present).
 - `dalvik.vm.heap*`: ART reads them directly from build props — static values are equivalent.
 - **Fix (D-O1-07):** `PRODUCT_PACKAGES` no longer contains `libinit_msm8916` (source kept under
-  `init/` for reference); device.mk carries the static 2 GB dalvik block.
-- Regression tests: `test_libinit_msm8916_not_packaged`, `test_dalvik_heap_static_2gb_profile`.
+  `init/` for reference); device.mk carries the static dalvik block (1 GB branch — see D-O1-18).
+- Regression tests: `test_libinit_msm8916_not_packaged`, `test_dalvik_heap_static_1gb_profile`.
 
 ## 4. HAL provider chain — P0 resolved (O1 §10)
 
