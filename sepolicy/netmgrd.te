@@ -1,1 +1,1 @@
-allow netmgrd self:capability dac_override;
+# A33f next-validation: removed allow netmgrd self:capability dac_override; Q private/domain.te:275 bans dac_override outside private whitelist
