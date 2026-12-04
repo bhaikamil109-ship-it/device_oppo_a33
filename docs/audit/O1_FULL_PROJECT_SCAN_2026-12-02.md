@@ -110,6 +110,27 @@ Hardware caveat (NOT-TESTED): the 9 supplemented blobs come from a public same-d
 (ZChrySA, "vendor blobs for oppo a33f"); their build/version identity was not verified against
 a stock A33f ROM dump — flagged as REPORTED-source, on-device verification BLOCKED.
 
+## 8. Round-3: memory profile corrected to the physical device (1 GB)
+
+The owner confirmed the actual hardware: **A33f with 1 GB RAM / 16 GB storage** (the A33f
+ships as the 1 GB "Neo 7" variant). The tree had statically deployed the **2 GB** branch of
+the removed libinit_msm8916 profile (public-spec assumption). Corrections (D-O1-18):
+
+| Setting | Before | After | Why |
+|---|---|---|---|
+| `dalvik.vm.heapgrowthlimit` | 256m | **128m** | 1 GB branch of libinit (`is2GB()` = false) |
+| `dalvik.vm.heapsize` | 512m | **256m** | per-app ceiling must not balloon on 1 GB |
+| `dalvik.vm.heapminfree` | 2m | **512k** | 1 GB branch |
+| `ro.vendor.qti.sys.fw.bg_apps_limit` | 17 | **9** | fewer cached background apps on 1 GB |
+| `zramsize` | 268435456 (256 MB) | **536870912 (512 MB)** | 50% of RAM — the safe maximum for a zram-only device with lzo (~2.5–3x compression → ~1–1.5 GB effective swap pool) |
+| `vm.swappiness` | 35 | **100** | zram-only device: keep anonymous pages moving into the compressed pool (no file swap exists to compete) |
+| file swap on eMMC | — | **not added** | `/data` defaults to f2fs and the 3.10 msm8939 kernel cannot host an f2fs swapfile; an ext4 `/data` swapfile would add eMMC wear and thrash — rejected |
+
+Kernel support verified: `CONFIG_ZRAM=y`, `CONFIG_ZSMALLOC=y` in
+`arch/arm64/configs/lineageos_a37f_defconfig` (yashraj22/kernel_oppo_A37f lineage-17.1);
+lzo selected at init (`/sys/block/zram0/comp_algorithm`). If on-device instability is ever
+observed, revert `zramsize` to `268435456` (documented in the fstab comment).
+
 ## 7. Status deltas (validation matrix)
 
 | Row | Claim | Old | New |

@@ -137,6 +137,10 @@ class SourceContracts(unittest.TestCase):
         init = read("rootdir/etc/init.target.rc")
         self.assertIn("swapon_all /vendor/etc/fstab.qcom", init)
         self.assertIn("write /sys/block/zram0/comp_algorithm lzo", init)
+        # 1 GB device: zram = 50% of RAM, zram-tuned swappiness, no zswap/ksm
+        self.assertIn("zramsize=536870912", read("rootdir/etc/fstab.qcom"))
+        self.assertIn("write /proc/sys/vm/swappiness 100", init)
+        self.assertNotIn("write /proc/sys/vm/swappiness 35", init)
         self.assertNotIn("/sys/module/zswap/", init)
         self.assertNotIn("/sys/kernel/mm/ksm/", init)
         self.assertIn("/dev/block/zram0", read("rootdir/etc/fstab.qcom"))
@@ -202,18 +206,20 @@ class SourceContracts(unittest.TestCase):
     # ---- O1 re-audit (2026-12-02): regression contracts for newly fixed
     # defects; see docs/audit/O1_DEFECT_REGISTER.md ----
 
-    def test_dalvik_heap_static_2gb_profile(self):
-        # Q init never calls vendor_load_properties(), so the 2 GB branch of
-        # the removed libinit_msm8916 must be replicated statically (A33f
-        # ships 2 GB RAM; values follow the CAF 2 GB profile).
+    def test_dalvik_heap_static_1gb_profile(self):
+        # Q init never calls vendor_load_properties(), so the 1 GB branch of
+        # the removed libinit_msm8916 must be replicated statically. Hardware
+        # ground truth (user-confirmed): the A33f unit is a 1 GB RAM device,
+        # so is2GB() (totalram > 1 GiB) is false and the CAF 1 GB profile
+        # applies: 128m/256m/512k, bg_apps_limit 9.
         mk = read("device.mk")
         for prop, value in (("dalvik.vm.heapstartsize", "16m"),
-                            ("dalvik.vm.heapgrowthlimit", "256m"),
-                            ("dalvik.vm.heapsize", "512m"),
+                            ("dalvik.vm.heapgrowthlimit", "128m"),
+                            ("dalvik.vm.heapsize", "256m"),
                             ("dalvik.vm.heaptargetutilization", "0.75"),
-                            ("dalvik.vm.heapminfree", "2m"),
+                            ("dalvik.vm.heapminfree", "512k"),
                             ("dalvik.vm.heapmaxfree", "8m"),
-                            ("ro.vendor.qti.sys.fw.bg_apps_limit", "17")):
+                            ("ro.vendor.qti.sys.fw.bg_apps_limit", "9")):
             self.assertRegex(mk, r"(?m)^\s*%s=%s\s*\\?$" % (re.escape(prop), re.escape(value)), prop)
 
     def test_libinit_msm8916_not_packaged(self):

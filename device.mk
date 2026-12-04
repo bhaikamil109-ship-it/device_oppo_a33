@@ -476,25 +476,26 @@ PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
 
-# dalvik heap profile: static replication of the 2GB branch of the removed
+# dalvik heap profile: static replication of the 1 GB branch of the removed
 # vendor-init library (libinit_msm8916 set these RAM-adaptively on N; Q init
 # never calls vendor_load_properties, so the values must be static here).
-# A33f is a 2 GB device per public specification (confirm with
-# /proc/meminfo on hardware; heapgrowthlimit/heapsize follow the CAF 2 GB
-# profile: 256m/512m).
+# Hardware ground truth (user-confirmed physical unit): the A33f is a
+# 1 GB RAM / 16 GB storage device, so libinit's is2GB() (sysinfo totalram
+# > 1 GiB) would return false and the 1 GB branch applies: heapgrowthlimit
+# 128m, heapsize 256m, heapminfree 512k, bg_apps_limit 9.
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapstartsize=16m \
-    dalvik.vm.heapgrowthlimit=256m \
-    dalvik.vm.heapsize=512m \
+    dalvik.vm.heapgrowthlimit=128m \
+    dalvik.vm.heapsize=256m \
     dalvik.vm.heaptargetutilization=0.75 \
-    dalvik.vm.heapminfree=2m \
+    dalvik.vm.heapminfree=512k \
     dalvik.vm.heapmaxfree=8m \
     dalvik.vm.zygotemaxfailedboots=5 \
     dalvik.vm.foreground-heap-growth-multiplier=2.0 \
     dalvik.vm.dex2oat-flags=--no-watch-dog \
     dalvik.vm.dex2oat-swap=false \
     dalvik.vm.dex2oat-threads=2 \
-    ro.vendor.qti.sys.fw.bg_apps_limit=17 \
+    ro.vendor.qti.sys.fw.bg_apps_limit=9 \
     ro.vendor.qti.am.reschedule_service=true \
     sys.use_fifo_ui=1
 
