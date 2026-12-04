@@ -202,19 +202,26 @@ class SourceContracts(unittest.TestCase):
     # ---- O1 re-audit (2026-12-02): regression contracts for newly fixed
     # defects; see docs/audit/O1_DEFECT_REGISTER.md ----
 
-    def test_dalvik_heap_static_2gb_profile(self):
-        # Q init never calls vendor_load_properties(), so the 2 GB branch of
-        # the removed libinit_msm8916 must be replicated statically (A33f
-        # ships 2 GB RAM; values follow the CAF 2 GB profile).
+    def test_dalvik_heap_static_1gb_profile(self):
+        # Exact 1 GB branch from init/init_msm8916.cpp; Android 10 does not
+        # invoke vendor_load_properties(), so these values must be static.
         mk = read("device.mk")
         for prop, value in (("dalvik.vm.heapstartsize", "16m"),
-                            ("dalvik.vm.heapgrowthlimit", "256m"),
-                            ("dalvik.vm.heapsize", "512m"),
+                            ("dalvik.vm.heapgrowthlimit", "128m"),
+                            ("dalvik.vm.heapsize", "256m"),
                             ("dalvik.vm.heaptargetutilization", "0.75"),
-                            ("dalvik.vm.heapminfree", "2m"),
+                            ("dalvik.vm.heapminfree", "512k"),
                             ("dalvik.vm.heapmaxfree", "8m"),
-                            ("ro.vendor.qti.sys.fw.bg_apps_limit", "17")):
+                            ("ro.vendor.qti.sys.fw.bg_apps_limit", "9")):
             self.assertRegex(mk, r"(?m)^\s*%s=%s\s*\\?$" % (re.escape(prop), re.escape(value)), prop)
+
+    def test_zram_768mb_profile(self):
+        fstab = read("rootdir/etc/fstab.qcom")
+        init = read("rootdir/etc/init.target.rc")
+        self.assertRegex(fstab, r"(?m)^/dev/block/zram0\s+none\s+swap\s+defaults\s+zramsize=805306368$")
+        self.assertIn("write /sys/block/zram0/comp_algorithm lzo", init)
+        self.assertIn("write /proc/sys/vm/swappiness 100", init)
+        self.assertIn("swapon_all /vendor/etc/fstab.qcom", init)
 
     def test_libinit_msm8916_not_packaged(self):
         mk = re.sub(r"#.*$", "", read("device.mk"), flags=re.M)

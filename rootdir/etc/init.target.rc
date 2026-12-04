@@ -55,7 +55,8 @@ on post-fs
     chmod 0222 /sys/kernel/debug/tracing/trace_marker
     swapon_all /vendor/etc/fstab.qcom
     write /proc/sys/vm/page-cluster 0
-    write /proc/sys/vm/swappiness 35
+    # ZRAM-only swap profile for the owner-confirmed 1 GB RAM target.
+    write /proc/sys/vm/swappiness 100
     write /proc/sys/vm/dirty_background_ratio 20
     write /proc/sys/vm/dirty_expire_centisecs 200
     write /proc/sys/vm/dirty_ratio 40
