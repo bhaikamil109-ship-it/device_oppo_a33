@@ -213,12 +213,12 @@ class SourceContracts(unittest.TestCase):
                             ("dalvik.vm.heapminfree", "512k"),
                             ("dalvik.vm.heapmaxfree", "8m"),
                             ("ro.vendor.qti.sys.fw.bg_apps_limit", "9")):
-            self.assertRegex(mk, r"(?m)^\\s*%s=%s\\s*\\\\?$" % (re.escape(prop), re.escape(value)), prop)
+            self.assertRegex(mk, r"(?m)^\s*%s=%s\s*\\?$" % (re.escape(prop), re.escape(value)), prop)
 
     def test_zram_768mb_profile(self):
         fstab = read("rootdir/etc/fstab.qcom")
         init = read("rootdir/etc/init.target.rc")
-        self.assertRegex(fstab, r"(?m)^/dev/block/zram0\\s+none\\s+swap\\s+defaults\\s+zramsize=805306368$")
+        self.assertRegex(fstab, r"(?m)^/dev/block/zram0\s+none\s+swap\s+defaults\s+zramsize=805306368$")
         self.assertIn("write /sys/block/zram0/comp_algorithm lzo", init)
         self.assertIn("write /proc/sys/vm/swappiness 100", init)
         self.assertIn("swapon_all /vendor/etc/fstab.qcom", init)
