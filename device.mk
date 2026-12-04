@@ -476,13 +476,9 @@ PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
 
-# dalvik heap profile: static replication of the 1 GB branch of the removed
-# vendor-init library (libinit_msm8916 set these RAM-adaptively on N; Q init
-# never calls vendor_load_properties, so the values must be static here).
-# Hardware ground truth (user-confirmed physical unit): the A33f is a
-# 1 GB RAM / 16 GB storage device, so libinit's is2GB() (sysinfo totalram
-# > 1 GiB) would return false and the 1 GB branch applies: heapgrowthlimit
-# 128m, heapsize 256m, heapminfree 512k, bg_apps_limit 9.
+# Dalvik heap profile: static replication of the 1 GB branch of the removed
+# libinit_msm8916. Android 10 init does not call vendor_load_properties(),
+# so the values must be declared statically for the owner-confirmed 1 GB A33f.
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapstartsize=16m \
     dalvik.vm.heapgrowthlimit=128m \
@@ -498,7 +494,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.qti.sys.fw.bg_apps_limit=9 \
     ro.vendor.qti.am.reschedule_service=true \
     sys.use_fifo_ui=1
-
 # TextClassifier
 PRODUCT_PACKAGES += \
     textclassifier.bundle1

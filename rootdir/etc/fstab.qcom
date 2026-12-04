@@ -15,9 +15,5 @@
 
 /devices/soc.0/7864900.sdhci/mmc_host*       auto         auto    defaults                                                    voldmanaged=sdcard1:auto,encryptable=userdata
 /devices/platform/msm_hsusb*                 auto         auto    defaults                                                    voldmanaged=usb:auto
-# ZRAM: 512 MB = 50% of the 1 GB RAM (user-confirmed A33f unit). With lzo
-# (~2.5-3x on Android pages) this is the safe maximum; a 1 GB zram can let
-# incompressible pages eat physical RAM. init.target.rc sets the lzo
-# algorithm and swappiness 100 (zram-only device). If instability is ever
-# observed, revert to zramsize=268435456.
-/dev/block/zram0                             none         swap    defaults zramsize=536870912
+# 768 MiB logical ZRAM capacity; physical RAM is consumed only as pages are compressed.
+/dev/block/zram0                             none         swap    defaults zramsize=805306368

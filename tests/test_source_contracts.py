@@ -137,10 +137,6 @@ class SourceContracts(unittest.TestCase):
         init = read("rootdir/etc/init.target.rc")
         self.assertIn("swapon_all /vendor/etc/fstab.qcom", init)
         self.assertIn("write /sys/block/zram0/comp_algorithm lzo", init)
-        # 1 GB device: zram = 50% of RAM, zram-tuned swappiness, no zswap/ksm
-        self.assertIn("zramsize=536870912", read("rootdir/etc/fstab.qcom"))
-        self.assertIn("write /proc/sys/vm/swappiness 100", init)
-        self.assertNotIn("write /proc/sys/vm/swappiness 35", init)
         self.assertNotIn("/sys/module/zswap/", init)
         self.assertNotIn("/sys/kernel/mm/ksm/", init)
         self.assertIn("/dev/block/zram0", read("rootdir/etc/fstab.qcom"))
@@ -207,11 +203,8 @@ class SourceContracts(unittest.TestCase):
     # defects; see docs/audit/O1_DEFECT_REGISTER.md ----
 
     def test_dalvik_heap_static_1gb_profile(self):
-        # Q init never calls vendor_load_properties(), so the 1 GB branch of
-        # the removed libinit_msm8916 must be replicated statically. Hardware
-        # ground truth (user-confirmed): the A33f unit is a 1 GB RAM device,
-        # so is2GB() (totalram > 1 GiB) is false and the CAF 1 GB profile
-        # applies: 128m/256m/512k, bg_apps_limit 9.
+        # Exact 1 GB branch from init/init_msm8916.cpp; Android 10 does not
+        # invoke vendor_load_properties(), so these values must be static.
         mk = read("device.mk")
         for prop, value in (("dalvik.vm.heapstartsize", "16m"),
                             ("dalvik.vm.heapgrowthlimit", "128m"),
@@ -221,6 +214,14 @@ class SourceContracts(unittest.TestCase):
                             ("dalvik.vm.heapmaxfree", "8m"),
                             ("ro.vendor.qti.sys.fw.bg_apps_limit", "9")):
             self.assertRegex(mk, r"(?m)^\s*%s=%s\s*\\?$" % (re.escape(prop), re.escape(value)), prop)
+
+    def test_zram_768mb_profile(self):
+        fstab = read("rootdir/etc/fstab.qcom")
+        init = read("rootdir/etc/init.target.rc")
+        self.assertRegex(fstab, r"(?m)^/dev/block/zram0\s+none\s+swap\s+defaults\s+zramsize=805306368$")
+        self.assertIn("write /sys/block/zram0/comp_algorithm lzo", init)
+        self.assertIn("write /proc/sys/vm/swappiness 100", init)
+        self.assertIn("swapon_all /vendor/etc/fstab.qcom", init)
 
     def test_libinit_msm8916_not_packaged(self):
         mk = re.sub(r"#.*$", "", read("device.mk"), flags=re.M)

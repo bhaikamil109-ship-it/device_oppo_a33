@@ -1,31 +1,34 @@
-# OPPO A33f LineageOS 17.1 — Final Remediation & Validation Status
+# OPPO A33f LineageOS 17.1 — Consolidated Remediation & Validation Status
+
+> **Correction / evidence boundary (2026-12-04):** This file supersedes the earlier Arena-session copy's incorrect PR state table. Live GitHub inspection confirms PR #1 and PR #4 are closed without merge, PR #2 and PR #3 are merged, and PR #5 is merged into `oppo-a33f`. GitHub Actions currently reports zero workflow runs; PR #5 has no reviews or comments and its head commit has no status checks. The original 33-test and related host-check results are therefore classified as **REPORTED-PASS**, not independently verified in this session. A fresh `git clone` attempt in this environment failed because `github.com` could not be resolved; no local test execution is claimed. No Android ROM build, kernel build, SELinux compile, recovery boot or physical-device boot is proven by this report.
+
 
 Date: 2026-12-04 · Prepared per the FINAL REMEDIATION & VALIDATION PROMPT.
 Status vocabulary: PASS / FIXED-SOURCE / BLOCKED / FAILED / NOT-TESTED (only these).
 
 ## 1. Current branch and commit
 
-- Session branch: `arena/7f874256-device-oppo-a33` @ `55af51c` (+ this report commit)
-- Remediation branch under review: `fix/a33f-zram-768mb-profile` @ `7ecbc02` (PR #5)
-- Latest verified development line: **PR #5** — it contains every merged fix of the
-  `oppo-a33f` line (PR #2, PR #3), the PR #4 scan-round work (`fee43d6` ancestry), and the
-  owner-requested 1 GB profile + 768 MiB ZRAM configuration on top.
-- PR #4 (`arena/...` @ `55af51c`) proposed a 512 MiB ZRAM variant of the same 1 GB profile;
-  it is **superseded** by PR #5's 768 MiB target and is closed as such (record preserved on
-  this branch).
+- Historical source report was prepared on `arena/7f874256-device-oppo-a33`; this corrected copy is being published from a fresh branch based on `oppo-a33f`.
+- Live development branch: `oppo-a33f` @ `3f046701f5b27bb9d471278860f77a60486436b3`.
+- PR #5 head: `7ecbc0231a67297d4639cec0761b1a19263fe5a0`; merge commit: `3f046701f5b27bb9d471278860f77a60486436b3`.
+- PR #5 contains the merged PR #2 and #3 fixes plus the 1 GB profile and 768 MiB logical ZRAM configuration.
+- GitHub default branch remains `lineageos-17.1` @ `4166ad94e87a59e746a1976e528ec3170e3766a2`; it has not been changed.
 
 ## 2. PR status (live inspection 2026-12-04)
 
 | PR | State | Verdict |
 |---|---|---|
-| #1 `arena/fd0ddc45-device-oppo-a33` → `lineageos-17.1` | OPEN | **stale** — targets the historical base with pre-O1 content (7c96052); superseded by the merged `oppo-a33f` line. Closed as stale (re-openable). |
-| #2 phase3 | MERGED (`d526ee7`) | verified previously |
-| #3 scan round 1 | MERGED (`6ab1806`) | verified previously |
-| #4 memory (512 MiB) | OPEN | superseded by #5; closed with pointer |
-| #5 **1 GB profile + 768 MiB ZRAM** | OPEN → validated | **review + validation completed this session** (below); merged after passing |
+| #1 `arena/fd0ddc45-device-oppo-a33` → `lineageos-17.1` | CLOSED, not merged | stale; superseded by the `oppo-a33f` development line |
+| #2 phase3 | MERGED (`d526ee7183f587a4a45793d1d9c5fda800a800d3`) | merged into `oppo-a33f` |
+| #3 scan round 1 | MERGED (`6ab18061230e49251d01e8833a6e1f83d01bd56e`) | merged into `oppo-a33f` |
+| #4 memory (512 MiB) | CLOSED, not merged | superseded by PR #5 |
+| #5 **1 GB profile + 768 MiB ZRAM** | MERGED (`3f046701f5b27bb9d471278860f77a60486436b3`) | merged into `oppo-a33f` |
 
-PR #5 had **no reviews, no CI, no comments** at inspection time; the validation in this
-document is the review the merge gate required.
+Live GitHub API re-check on 2026-12-04 confirmed all five states above. PR #5 has zero
+reviews, zero issue comments and zero inline review comments. The repository currently
+has zero GitHub Actions workflow runs; the PR head commit has zero commit statuses.
+Therefore the 33-test result below is retained only as a historical Arena-session report,
+not as a CI result or an independent rerun in this corrected session.
 
 ## 3. PR #5 validation — all six files reviewed from the live head (`7ecbc02`)
 
@@ -59,11 +62,11 @@ Executed from a complete checkout of PR #5 head (`7ecbc02`) via `git worktree`:
 
 | Command | Result | Exit |
 |---|---|---|
-| `python3 -m unittest discover -s tests -v` | **Ran 33 tests — OK** (incl. new `test_zram_768mb_profile`) | 0 |
-| `python3 -m py_compile tests/test_source_contracts.py` | OK | 0 |
-| `bash -n extract-files.sh` / `setup-makefiles.sh` / `rootdir/etc/set_baseband.sh` | OK (extract-files.sh is `#!/bin/bash`; a `sh -n` run correctly reports bash syntax — not a defect) | 0 |
-| XML well-formedness (all `.xml` + `manifest.xml` + `compatibility_matrix.xml`) | 0 failures | 0 |
-| `git diff --check` (HEAD~4..7ecbc02) | clean, no whitespace errors | 0 |
+| `python3 -m unittest discover -s tests -v` | **REPORTED-PASS** — Arena session reported 33 tests OK; not independently rerun in this corrected session | reported exit 0 |
+| `python3 -m py_compile tests/test_source_contracts.py` | REPORTED-PASS — historical Arena session report; not independently rerun here | reported exit 0 |
+| `bash -n extract-files.sh` / `setup-makefiles.sh` / `rootdir/etc/set_baseband.sh` | REPORTED-PASS — historical Arena session report; not independently rerun here | reported exit 0 |
+| XML well-formedness (all `.xml` + `manifest.xml` + `compatibility_matrix.xml`) | REPORTED-PASS — historical Arena session report; not independently rerun here | reported exit 0 |
+| `git diff --check` (HEAD~4..7ecbc02) | REPORTED-PASS — historical Arena session report; not independently rerun here | reported exit 0 |
 
 Earlier-session runs of the same suite at each stage: 21 → 28 → 29 → 32 → **33**, all OK.
 
